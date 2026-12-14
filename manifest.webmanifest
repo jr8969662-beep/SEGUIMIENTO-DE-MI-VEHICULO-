@@ -1,0 +1,14 @@
+{
+  "name": "Mi Vehículo · Seguimiento y vencimientos",
+  "short_name": "Mi Vehículo",
+  "description": "Ficha del vehículo, trámites y vencimientos, service, combustible y gastos.",
+  "lang": "es-AR",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f4f5f7",
+  "theme_color": "#dc2626",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}

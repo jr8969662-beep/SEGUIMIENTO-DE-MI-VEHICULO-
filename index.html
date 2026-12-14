@@ -2,737 +2,434 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Mi Vehículo - Ficha Completa</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Mi Vehículo · Seguimiento y vencimientos</title>
+<meta name="description" content="Ficha de tu vehículo, trámites y vencimientos, service, combustible y gastos. Los datos quedan guardados en tu dispositivo.">
+<meta name="theme-color" content="#dc2626">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.svg">
 <style>
   :root {
-    --primary: #ef4444;
-    --primary-dark: #dc2626;
-    --primary-light: #2a1215;
-    --success: #22c55e;
-    --success-bg: rgba(34,197,94,.15);
-    --warning: #f59e0b;
-    --warning-bg: rgba(245,158,11,.15);
-    --danger: #ef4444;
-    --danger-bg: rgba(239,68,68,.15);
-    --bg: #0a0a0a;
-    --card: #161616;
-    --card-2: #1c1c1c;
-    --text: #f5f5f5;
-    --text-muted: #8a8a8a;
-    --border: #2a2a2a;
-    --border-strong: #ef4444;
-    --shadow: 0 1px 3px rgba(0,0,0,.5);
-    --shadow-lg: 0 10px 30px -5px rgba(0,0,0,.7), 0 0 40px -10px rgba(239,68,68,.25);
+    --bg: #f4f5f7;
+    --surface: #ffffff;
+    --surface-2: #f8f9fb;
+    --surface-3: #eef0f3;
+    --border: #e4e7ec;
+    --border-strong: #d0d5dd;
+    --text: #101828;
+    --text-2: #344054;
+    --muted: #667085;
+    --accent: #dc2626;
+    --accent-hover: #b91c1c;
+    --accent-soft: #fef2f2;
+    --accent-text: #b42318;
+    --ok: #067647;
+    --ok-soft: #ecfdf3;
+    --warn: #b54708;
+    --warn-soft: #fffaeb;
+    --danger: #b42318;
+    --danger-soft: #fef3f2;
+    --info: #175cd3;
+    --info-soft: #eff8ff;
+    --shadow-sm: 0 1px 2px rgba(16,24,40,.06);
+    --shadow: 0 1px 3px rgba(16,24,40,.08), 0 1px 2px rgba(16,24,40,.04);
+    --shadow-lg: 0 12px 24px -6px rgba(16,24,40,.14), 0 4px 8px -4px rgba(16,24,40,.06);
+    --radius: 12px;
+    --radius-sm: 8px;
+    --sidebar: 248px;
+    color-scheme: light;
+  }
+  [data-theme="dark"] {
+    --bg: #0c0e12;
+    --surface: #14171c;
+    --surface-2: #191d23;
+    --surface-3: #20252d;
+    --border: #262b33;
+    --border-strong: #353b45;
+    --text: #eceef1;
+    --text-2: #c9ced6;
+    --muted: #8f98a5;
+    --accent: #ef4444;
+    --accent-hover: #f87171;
+    --accent-soft: rgba(239,68,68,.12);
+    --accent-text: #fca5a5;
+    --ok: #47cd89;
+    --ok-soft: rgba(71,205,137,.12);
+    --warn: #fdb022;
+    --warn-soft: rgba(253,176,34,.12);
+    --danger: #f97066;
+    --danger-soft: rgba(249,112,102,.12);
+    --info: #84caff;
+    --info-soft: rgba(132,202,255,.1);
+    --shadow-sm: none;
+    --shadow: 0 1px 2px rgba(0,0,0,.4);
+    --shadow-lg: 0 16px 32px -8px rgba(0,0,0,.6);
+    color-scheme: dark;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { -webkit-text-size-adjust: 100%; }
   body {
-    font-family: 'Inter', system-ui, sans-serif;
+    font-family: Inter, "Segoe UI", system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif;
     background: var(--bg);
     color: var(--text);
-    line-height: 1.5;
-    padding-bottom: 60px;
-    min-height: 100vh;
-  }
-  header {
-    background: linear-gradient(135deg, #0a0a0a 0%, #1a0808 50%, #0a0a0a 100%);
-    border-bottom: 1px solid var(--border);
-    padding: 28px 20px 90px;
-    position: relative;
-    overflow: hidden;
-  }
-  header::before {
-    content: '';
-    position: absolute;
-    top: -50%; right: -5%;
-    width: 500px; height: 500px;
-    background: radial-gradient(circle, rgba(239,68,68,.25) 0%, transparent 65%);
-    border-radius: 50%;
-    pointer-events: none;
-  }
-  header::after {
-    content: '';
-    position: absolute;
-    bottom: -30%; left: -10%;
-    width: 450px; height: 450px;
-    background: radial-gradient(circle, rgba(239,68,68,.12) 0%, transparent 70%);
-    border-radius: 50%;
-    pointer-events: none;
-  }
-  .header-content { max-width: 1200px; margin: 0 auto; position: relative; z-index: 1; }
-  .logo-row { display: flex; align-items: center; gap: 12px; }
-  .logo-icon {
-    width: 46px; height: 46px;
-    background: rgba(239,68,68,.15);
-    border: 1.5px solid var(--primary);
-    border-radius: 12px;
-    display: flex; align-items: center; justify-content: center;
-    font-size: 22px;
-    box-shadow: 0 0 20px rgba(239,68,68,.4), inset 0 0 10px rgba(239,68,68,.1);
-  }
-  header h1 {
-    font-size: 22px; font-weight: 700; letter-spacing: -.02em;
-    color: #fff;
-    text-shadow: 0 0 20px rgba(239,68,68,.3);
-  }
-  header p { color: var(--text-muted); font-size: 13px; margin-top: 2px; }
-  .search-main {
-    max-width: 1200px;
-    margin: -65px auto 0;
-    padding: 0 20px;
-    position: relative;
-    z-index: 2;
-  }
-  .search-box {
-    background: var(--card);
-    border: 2px solid var(--border-strong);
-    border-radius: 16px;
-    padding: 18px 20px;
-    box-shadow: var(--shadow-lg);
-    display: flex;
-    gap: 12px;
-    align-items: center;
-    transition: box-shadow .2s;
-  }
-  .search-box:focus-within {
-    box-shadow: 0 10px 30px -5px rgba(0,0,0,.7), 0 0 0 3px rgba(239,68,68,.25), 0 0 40px -5px rgba(239,68,68,.5);
-  }
-  .search-box .icon { font-size: 24px; filter: drop-shadow(0 0 8px rgba(239,68,68,.7)); }
-  .search-box input {
-    flex: 1;
-    background: transparent;
-    border: none;
-    outline: none;
-    font-size: 20px;
-    font-weight: 700;
-    font-family: inherit;
-    padding: 8px;
-    color: #fff;
-    text-transform: uppercase;
-    letter-spacing: .08em;
-  }
-  .search-box input::placeholder {
-    color: #4a4a4a;
-    text-transform: none;
-    letter-spacing: 0;
-    font-weight: 400;
-  }
-  .container { max-width: 1200px; margin: 24px auto 0; padding: 0 20px; }
-  .ficha {
-    background: var(--card);
-    border: 1.5px solid var(--border);
-    border-radius: 16px;
-    box-shadow: var(--shadow-lg);
-    overflow: hidden;
-    margin-bottom: 24px;
-    animation: fadeIn .3s;
-  }
-  @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
-  .ficha-header {
-    background: linear-gradient(135deg, #1a0808 0%, #2a0a0a 100%);
-    border-bottom: 2px solid var(--primary);
-    padding: 24px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 16px;
-    position: relative;
-  }
-  .ficha-header::after {
-    content: '';
-    position: absolute;
-    bottom: -2px; left: 0;
-    width: 100%; height: 2px;
-    background: linear-gradient(90deg, transparent, var(--primary), transparent);
-    filter: blur(1px);
-  }
-  .ficha-header-content { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
-  .ficha-foto {
-    width: 130px; height: 90px;
-    object-fit: cover;
-    border-radius: 10px;
-    border: 2px solid var(--primary);
-    box-shadow: 0 0 25px rgba(239,68,68,.6);
-  }
-  .marca-logo-grande {
-    width: 80px; height: 80px;
-    object-fit: contain;
-    filter: drop-shadow(0 0 20px rgba(239,68,68,.8));
-    flex-shrink: 0;
-    padding: 8px;
-    background: rgba(239,68,68,.08);
-    border-radius: 14px;
-    border: 1.5px solid rgba(239,68,68,.4);
-  }
-  .marca-logo {
-    width: 40px; height: 40px;
-    object-fit: contain;
-    filter: drop-shadow(0 0 10px rgba(239,68,68,.6));
-    flex-shrink: 0;
-  }
-  .ficha-placa {
-    font-size: 32px; font-weight: 800; letter-spacing: .12em;
-    color: #fff;
-    text-shadow: 0 0 20px rgba(239,68,68,.7), 0 0 40px rgba(239,68,68,.4);
-  }
-  .ficha-sub { color: var(--text-muted); font-size: 14px; margin-top: 4px; }
-  .ficha-actions { display: flex; gap: 8px; flex-wrap: wrap; }
-  .countdown {
-    padding: 24px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 24px;
-    flex-wrap: wrap;
-    border-bottom: 2px solid var(--border);
-    background: linear-gradient(135deg, #0a0a0a, #1a1a1a);
-  }
-  .countdown.ok { border-bottom-color: var(--success); background: linear-gradient(135deg, #081a0e, #0a2a12); }
-  .countdown.warn { border-bottom-color: var(--warning); background: linear-gradient(135deg, #1a1008, #2a1a08); }
-  .countdown.danger { border-bottom-color: var(--danger); background: linear-gradient(135deg, #1a0808, #2a0a0a); }
-  .countdown-left { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
-  .countdown-num {
-    font-size: 68px; font-weight: 800; line-height: 1;
-    color: #fff; letter-spacing: -.04em;
-    text-shadow: 0 0 30px currentColor;
-  }
-  .countdown.ok .countdown-num { color: #4ade80; }
-  .countdown.warn .countdown-num { color: #fbbf24; }
-  .countdown.danger .countdown-num { color: #f87171; }
-  .countdown-label { font-size: 11px; text-transform: uppercase; letter-spacing: .1em; color: var(--text-muted); font-weight: 700; }
-  .countdown-tipo { font-size: 22px; font-weight: 700; color: #fff; margin-top: 4px; }
-  .countdown-fecha { font-size: 13px; color: var(--text-muted); margin-top: 2px; }
-  .countdown-right { text-align: right; }
-  .countdown-total-label { font-size: 11px; text-transform: uppercase; letter-spacing: .08em; color: var(--text-muted); font-weight: 700; }
-  .countdown-total { font-size: 24px; font-weight: 800; color: #fff; text-shadow: 0 0 20px rgba(239,68,68,.5); }
-  .ficha-body { padding: 24px; }
-  .ficha-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-    gap: 16px;
-    margin-bottom: 24px;
-    padding-bottom: 24px;
-    border-bottom: 1px solid var(--border);
-  }
-  .dato {
-    display: flex; flex-direction: column; gap: 6px;
-    padding: 12px 14px;
-    background: var(--card-2);
-    border: 1px solid var(--border);
-    border-left: 3px solid var(--primary);
-    border-radius: 8px;
-  }
-  .dato.alert-warn { border-left-color: var(--warning); background: rgba(245,158,11,.05); }
-  .dato.alert-danger { border-left-color: var(--danger); background: rgba(239,68,68,.08); }
-  .dato.alert-ok { border-left-color: var(--success); background: rgba(34,197,94,.05); }
-  .dato-label {
-    font-size: 10px; font-weight: 700;
-    color: var(--text-muted);
-    text-transform: uppercase;
-    letter-spacing: .08em;
-  }
-  .dato-value { font-size: 15px; font-weight: 600; color: #fff; word-break: break-word; }
-  .dato-value.vacio { color: #3a3a3a; font-weight: 400; font-style: italic; }
-  .ficha-section-title {
-    font-size: 13px; font-weight: 700; color: #fff;
-    margin-bottom: 14px;
-    display: flex; align-items: center; gap: 8px;
-    text-transform: uppercase; letter-spacing: .08em;
-  }
-  .ficha-section-title::after {
-    content: ''; flex: 1; height: 1px;
-    background: linear-gradient(90deg, var(--primary), transparent);
-    margin-left: 8px;
-  }
-  .filtros { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
-  .chip {
-    padding: 8px 16px;
-    border-radius: 999px;
-    background: transparent;
-    border: 1.5px solid var(--border);
-    color: var(--text-muted);
-    font-size: 11px; font-weight: 700;
-    text-transform: uppercase; letter-spacing: .05em;
-    cursor: pointer; transition: all .15s;
-    font-family: inherit;
-  }
-  .chip:hover { border-color: var(--primary); color: #fff; }
-  .chip.active {
-    background: var(--primary); border-color: var(--primary); color: #fff;
-    box-shadow: 0 0 15px rgba(239,68,68,.5);
-  }
-  .tramite-row {
-    display: flex; justify-content: space-between; align-items: center;
-    padding: 14px 16px;
-    background: var(--card-2);
-    border-radius: 10px;
-    margin-bottom: 8px;
-    border: 1px solid var(--border);
-    border-left: 4px solid var(--border);
-    flex-wrap: wrap; gap: 12px;
-    transition: all .2s;
-  }
-  .tramite-row:hover { background: #202020; transform: translateX(2px); }
-  .tramite-row.ok { border-left-color: var(--success); box-shadow: inset 4px 0 12px -8px var(--success); }
-  .tramite-row.warn { border-left-color: var(--warning); box-shadow: inset 4px 0 12px -8px var(--warning); }
-  .tramite-row.danger { border-left-color: var(--danger); box-shadow: inset 4px 0 12px -8px var(--danger); }
-  .tramite-info { flex: 1; min-width: 200px; }
-  .tramite-tipo { font-weight: 700; font-size: 14px; color: #fff; }
-  .tramite-fecha { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
-  .tramite-importe {
-    font-weight: 700; font-size: 15px; color: #fff;
-    font-variant-numeric: tabular-nums;
-    text-align: right;
-    text-shadow: 0 0 12px rgba(239,68,68,.3);
-  }
-  .badge {
-    padding: 4px 10px; border-radius: 999px;
-    font-size: 10px; font-weight: 700;
-    text-transform: uppercase; letter-spacing: .06em;
-    display: inline-flex; align-items: center; gap: 5px;
-    border: 1px solid currentColor;
-  }
-  .badge::before {
-    content: ''; width: 6px; height: 6px;
-    border-radius: 50%; background: currentColor;
-    box-shadow: 0 0 8px currentColor;
-  }
-  .badge.ok { background: var(--success-bg); color: #4ade80; }
-  .badge.warn { background: var(--warning-bg); color: #fbbf24; }
-  .badge.danger { background: var(--danger-bg); color: #f87171; }
-  .card {
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 14px;
-    box-shadow: var(--shadow);
-    margin-bottom: 20px;
-    overflow: hidden;
-    transition: border-color .2s;
-  }
-  .card:hover { border-color: #3a3a3a; }
-  .card-header {
-    display: flex; justify-content: space-between; align-items: center;
-    padding: 16px 22px;
-    border-bottom: 1px solid var(--border);
-    cursor: pointer; user-select: none;
-    transition: background .15s;
-  }
-  .card-header:hover { background: var(--card-2); }
-  .card-title {
-    display: flex; align-items: center; gap: 10px;
-    font-size: 15px; font-weight: 600; color: #fff;
-  }
-  .chevron {
-    transition: transform .25s;
-    color: var(--primary); font-size: 12px;
-    filter: drop-shadow(0 0 6px rgba(239,68,68,.6));
-  }
-  .card.collapsed .chevron { transform: rotate(-90deg); }
-  .card-body { padding: 22px; display: grid; gap: 14px; }
-  .card.collapsed .card-body { display: none; }
-  .form-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
-    gap: 14px;
-  }
-  .field { display: flex; flex-direction: column; gap: 6px; }
-  .field label {
-    font-size: 10px; font-weight: 700;
-    color: var(--text-muted);
-    text-transform: uppercase; letter-spacing: .08em;
-  }
-  input, select, textarea {
-    padding: 11px 14px;
-    background: #0f0f0f;
-    border: 2px solid var(--primary);
-    border-radius: 10px;
     font-size: 14px;
-    font-family: inherit;
-    color: #fff;
-    transition: all .2s;
-    width: 100%;
-    box-shadow: 0 0 0 rgba(239,68,68,0), inset 0 0 12px rgba(239,68,68,.05);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
   }
-  input::placeholder { color: #4a4a4a; }
-  input:hover, select:hover {
-    box-shadow: 0 0 12px rgba(239,68,68,.3), inset 0 0 12px rgba(239,68,68,.08);
+  button, input, select, textarea { font: inherit; color: inherit; }
+  svg.i { width: 18px; height: 18px; flex: none; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+
+  /* ---------- Layout ---------- */
+  .app { display: flex; min-height: 100vh; }
+  .sidebar {
+    width: var(--sidebar); flex: none;
+    background: var(--surface); border-right: 1px solid var(--border);
+    position: sticky; top: 0; height: 100vh;
+    display: flex; flex-direction: column; padding: 20px 14px;
   }
-  input:focus, select:focus, textarea:focus {
-    outline: none; border-color: #ff5555; background: #150808;
-    box-shadow: 0 0 0 3px rgba(239,68,68,.2), 0 0 25px rgba(239,68,68,.5), inset 0 0 15px rgba(239,68,68,.1);
+  .brand { display: flex; align-items: center; gap: 10px; padding: 0 8px 20px; }
+  .brand-mark {
+    width: 36px; height: 36px; border-radius: 10px;
+    background: var(--accent); color: #fff;
+    display: grid; place-items: center;
   }
-  select {
+  .brand-mark svg.i { width: 20px; height: 20px; }
+  .brand-name { font-weight: 700; font-size: 15px; letter-spacing: -.01em; }
+  .brand-sub { font-size: 12px; color: var(--muted); }
+  .nav { display: flex; flex-direction: column; gap: 2px; }
+  .nav a {
+    display: flex; align-items: center; gap: 10px;
+    padding: 9px 10px; border-radius: var(--radius-sm);
+    color: var(--text-2); text-decoration: none; font-weight: 500;
+  }
+  .nav a:hover { background: var(--surface-3); }
+  .nav a.active { background: var(--accent-soft); color: var(--accent-text); }
+  .nav a .count {
+    margin-left: auto; font-size: 11px; font-weight: 700;
+    background: var(--danger); color: #fff; border-radius: 999px; padding: 0 7px; line-height: 18px;
+  }
+  .sidebar-foot { margin-top: auto; font-size: 12px; color: var(--muted); padding: 12px 8px 0; border-top: 1px solid var(--border); }
+
+  .main { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+  .topbar {
+    position: sticky; top: 0; z-index: 20;
+    background: color-mix(in srgb, var(--bg) 88%, transparent);
+    backdrop-filter: saturate(160%) blur(10px);
+    border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    padding: 14px 28px;
+  }
+  .topbar h1 { font-size: 18px; font-weight: 700; letter-spacing: -.015em; }
+  .topbar-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+  .topbar-left .brand-mark { display: none; width: 32px; height: 32px; }
+  .topbar-right { display: flex; align-items: center; gap: 8px; }
+  .content { padding: 24px 28px 48px; max-width: 1180px; width: 100%; }
+  .bottomnav { display: none; }
+
+  /* ---------- Componentes ---------- */
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    height: 38px; padding: 0 14px; border-radius: var(--radius-sm);
+    border: 1px solid var(--border-strong); background: var(--surface); color: var(--text-2);
+    font-weight: 600; font-size: 13.5px; cursor: pointer; white-space: nowrap;
+    box-shadow: var(--shadow-sm); transition: background .15s, border-color .15s;
+  }
+  .btn:hover { background: var(--surface-3); }
+  .btn:focus-visible, .nav a:focus-visible, .chip:focus-visible, input:focus-visible, select:focus-visible { outline: 3px solid color-mix(in srgb, var(--accent) 35%, transparent); outline-offset: 1px; }
+  .btn-primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .btn-primary:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
+  .btn-ghost { border-color: transparent; background: transparent; box-shadow: none; }
+  .btn-danger { color: var(--danger); }
+  .btn-sm { height: 32px; padding: 0 10px; font-size: 13px; }
+  .btn-icon { width: 34px; height: 34px; padding: 0; }
+  .btn svg.i { width: 16px; height: 16px; }
+
+  .select-veh {
+    height: 38px; padding: 0 34px 0 12px; border-radius: var(--radius-sm);
+    border: 1px solid var(--border-strong); background: var(--surface);
+    font-weight: 600; max-width: 260px; cursor: pointer;
     appearance: none;
-    background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ef4444' stroke-width='2'%3e%3cpolyline points='6 9 12 15 18 9'/%3e%3c/svg%3e");
-    background-repeat: no-repeat;
-    background-position: right 12px center;
-    background-size: 16px;
-    padding-right: 38px;
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23667085' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpath d='m6 9 6 6 6-6'/%3e%3c/svg%3e");
+    background-repeat: no-repeat; background-position: right 10px center; background-size: 16px;
   }
-  select option { background: #0f0f0f; color: #fff; }
-  input[type="date"]::-webkit-calendar-picker-indicator {
-    filter: invert(1) sepia(1) saturate(5) hue-rotate(330deg);
-    cursor: pointer;
+
+  .grid { display: grid; gap: 16px; }
+  .g-2 { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .g-3 { grid-template-columns: repeat(3, minmax(0,1fr)); }
+  .g-4 { grid-template-columns: repeat(4, minmax(0,1fr)); }
+  .span-2 { grid-column: span 2; }
+  .stack { display: flex; flex-direction: column; gap: 16px; }
+
+  .card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--radius); box-shadow: var(--shadow);
   }
-  .field.has-list { position: relative; }
-  .field.has-list::after {
-    content: '▾'; position: absolute;
-    right: 14px; bottom: 12px;
-    color: var(--primary); font-size: 12px;
-    pointer-events: none;
-    filter: drop-shadow(0 0 4px rgba(239,68,68,.6));
+  .card-h {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    padding: 14px 18px; border-bottom: 1px solid var(--border);
   }
-  .field.has-list input { padding-right: 34px; }
-  button {
-    padding: 11px 18px;
-    border: none; border-radius: 10px;
-    font-size: 12px; font-family: inherit; font-weight: 700;
-    cursor: pointer; transition: all .15s;
-    display: inline-flex; align-items: center; justify-content: center;
-    gap: 6px; white-space: nowrap;
-    text-transform: uppercase; letter-spacing: .04em;
+  .card-h h2 { font-size: 14.5px; font-weight: 650; display: flex; align-items: center; gap: 8px; }
+  .card-h h2 svg.i { color: var(--muted); }
+  .card-b { padding: 16px 18px; }
+  .card-b.flush { padding: 0; }
+  .muted { color: var(--muted); }
+  .small { font-size: 12.5px; }
+  .right { text-align: right; }
+  .nowrap { white-space: nowrap; }
+  .mt { margin-top: 16px; }
+
+  .kpi { padding: 16px 18px; }
+  .kpi-label { font-size: 12.5px; color: var(--muted); font-weight: 500; display: flex; align-items: center; gap: 6px; }
+  .kpi-value { font-size: 24px; font-weight: 700; letter-spacing: -.02em; margin-top: 4px; line-height: 1.2; }
+  .kpi-sub { font-size: 12.5px; color: var(--muted); margin-top: 2px; }
+  .kpi.danger .kpi-value { color: var(--danger); }
+  .kpi.warn .kpi-value { color: var(--warn); }
+  .kpi.ok .kpi-value { color: var(--ok); }
+
+  .badge {
+    display: inline-flex; align-items: center; gap: 5px;
+    font-size: 12px; font-weight: 600; padding: 2px 9px; border-radius: 999px; white-space: nowrap;
+    background: var(--surface-3); color: var(--text-2);
   }
-  .btn-primary {
-    background: linear-gradient(135deg, var(--primary), var(--primary-dark));
-    color: #fff;
-    box-shadow: 0 0 20px rgba(239,68,68,.4), 0 4px 12px rgba(0,0,0,.4);
-    border: 1px solid #ff5555;
+  .badge::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+  .badge.ok { background: var(--ok-soft); color: var(--ok); }
+  .badge.warn { background: var(--warn-soft); color: var(--warn); }
+  .badge.danger { background: var(--danger-soft); color: var(--danger); }
+  .badge.plain::before { display: none; }
+
+  .list { list-style: none; }
+  .row {
+    display: flex; align-items: center; gap: 14px;
+    padding: 12px 18px; border-bottom: 1px solid var(--border);
   }
-  .btn-primary:hover {
-    background: linear-gradient(135deg, #ff5555, var(--primary));
-    transform: translateY(-1px);
-    box-shadow: 0 0 30px rgba(239,68,68,.7), 0 6px 16px rgba(0,0,0,.5);
+  .row:last-child { border-bottom: none; }
+  .row-icon {
+    width: 36px; height: 36px; border-radius: 10px; flex: none;
+    display: grid; place-items: center; background: var(--surface-3); color: var(--text-2);
   }
-  .btn-outline {
-    background: transparent; color: #fff;
-    border: 1.5px solid var(--primary);
-    box-shadow: inset 0 0 15px rgba(239,68,68,.1);
+  .row-icon.ok { background: var(--ok-soft); color: var(--ok); }
+  .row-icon.warn { background: var(--warn-soft); color: var(--warn); }
+  .row-icon.danger { background: var(--danger-soft); color: var(--danger); }
+  .row-main { flex: 1; min-width: 0; }
+  .row-title { font-weight: 600; overflow: hidden; text-overflow: ellipsis; }
+  .row-sub { font-size: 12.5px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; }
+  .row-end { text-align: right; flex: none; }
+  .row-amount { font-weight: 650; font-variant-numeric: tabular-nums; }
+  .row-actions { display: flex; gap: 4px; flex: none; }
+
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .chip {
+    border: 1px solid var(--border-strong); background: var(--surface);
+    border-radius: 999px; padding: 5px 12px; font-size: 13px; font-weight: 550; cursor: pointer; color: var(--text-2);
   }
-  .btn-outline:hover {
-    background: rgba(239,68,68,.15);
-    box-shadow: inset 0 0 20px rgba(239,68,68,.2), 0 0 20px rgba(239,68,68,.3);
+  .chip.active { background: var(--text); color: var(--surface); border-color: var(--text); }
+
+  .empty { text-align: center; padding: 36px 20px; color: var(--muted); }
+  .empty .empty-icon {
+    width: 48px; height: 48px; border-radius: 12px; margin: 0 auto 12px;
+    display: grid; place-items: center; background: var(--surface-3); color: var(--text-2);
   }
-  .btn-white {
-    background: rgba(239,68,68,.15); color: #fff;
-    border: 1.5px solid var(--primary);
-    backdrop-filter: blur(10px);
+  .empty .empty-icon svg.i { width: 22px; height: 22px; }
+  .empty h3 { color: var(--text); font-size: 15px; margin-bottom: 4px; }
+  .empty p { max-width: 380px; margin: 0 auto 16px; }
+
+  .progress { height: 8px; border-radius: 999px; background: var(--surface-3); overflow: hidden; }
+  .progress > div { height: 100%; border-radius: 999px; background: var(--ok); }
+  .progress.warn > div { background: var(--warn); }
+  .progress.danger > div { background: var(--danger); }
+
+  .callout {
+    display: flex; gap: 12px; align-items: flex-start;
+    padding: 12px 14px; border-radius: var(--radius-sm);
+    background: var(--info-soft); color: var(--text-2); border: 1px solid color-mix(in srgb, var(--info) 25%, transparent);
   }
-  .btn-white:hover { background: rgba(239,68,68,.3); box-shadow: 0 0 20px rgba(239,68,68,.5); }
-  .btn-icon {
-    padding: 5px 9px; font-size: 12px;
-    background: transparent; color: var(--primary);
-    border-radius: 6px; border: 1px solid transparent;
+  .callout svg.i { color: var(--info); margin-top: 1px; }
+  .callout.warn { background: var(--warn-soft); border-color: color-mix(in srgb, var(--warn) 30%, transparent); }
+  .callout.warn svg.i { color: var(--warn); }
+  .callout .grow { flex: 1; }
+
+  /* ---------- Patente / ficha ---------- */
+  .hero { display: flex; gap: 20px; align-items: center; padding: 20px; }
+  .hero-photo {
+    width: 168px; height: 112px; border-radius: 10px; object-fit: cover; flex: none;
+    background: var(--surface-3); border: 1px solid var(--border);
+    display: grid; place-items: center; color: var(--muted);
   }
-  .btn-icon:hover {
-    background: var(--danger-bg); border-color: var(--primary);
-    box-shadow: 0 0 12px rgba(239,68,68,.4);
+  .hero-photo svg.i { width: 34px; height: 34px; }
+  .hero-info { flex: 1; min-width: 0; }
+  .hero-title { font-size: 20px; font-weight: 700; letter-spacing: -.015em; display: flex; align-items: center; gap: 10px; margin-top: 8px; }
+  .hero-title img { width: 26px; height: 26px; }
+  .hero-meta { color: var(--muted); margin-top: 2px; }
+  .hero-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+  .plate {
+    display: inline-flex; flex-direction: column; align-items: stretch;
+    border: 2px solid #111; border-radius: 6px; overflow: hidden; background: #fff; min-width: 148px;
+    box-shadow: 0 1px 2px rgba(0,0,0,.15);
   }
-  .foto-upload { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
-  .foto-upload input[type="text"] { flex: 1; min-width: 200px; }
-  .foto-upload .btn-upload {
-    background: rgba(239,68,68,.15); color: #fff;
-    border: 1.5px solid var(--primary);
-    cursor: pointer; padding: 11px 18px;
-    border-radius: 10px; font-weight: 700; font-size: 12px;
-    text-transform: uppercase; letter-spacing: .04em;
-    display: inline-flex; align-items: center; gap: 6px;
-    transition: all .15s; white-space: nowrap;
+  .plate-top { background: #1d3b8a; color: #fff; font-size: 7.5px; letter-spacing: .14em; text-align: center; padding: 2px 6px; font-weight: 700; }
+  .plate-num { color: #111; font-family: "DIN Alternate", "Arial Narrow", ui-monospace, monospace; font-weight: 800; font-size: 22px; letter-spacing: .12em; text-align: center; padding: 1px 10px 2px; }
+  .specs { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); }
+  .spec { padding: 12px 18px; border-bottom: 1px solid var(--border); }
+  .spec-label { font-size: 12px; color: var(--muted); font-weight: 500; }
+  .spec-value { font-weight: 600; margin-top: 2px; word-break: break-word; }
+  .spec-value.empty-v { color: var(--muted); font-weight: 400; }
+
+  /* ---------- Gráfico ---------- */
+  .bars { display: grid; grid-template-columns: repeat(12, 1fr); gap: 8px; align-items: end; height: 180px; padding-top: 8px; }
+  .bar-col { display: flex; flex-direction: column; align-items: center; gap: 6px; height: 100%; justify-content: flex-end; }
+  .bar { width: 100%; max-width: 34px; border-radius: 6px 6px 2px 2px; background: var(--accent); min-height: 2px; opacity: .9; }
+  .bar.zero { background: var(--surface-3); }
+  .bar-label { font-size: 11px; color: var(--muted); }
+  .hbar { display: flex; align-items: center; gap: 12px; padding: 8px 0; }
+  .hbar-name { width: 120px; flex: none; font-weight: 550; }
+  .hbar-track { flex: 1; height: 8px; border-radius: 999px; background: var(--surface-3); overflow: hidden; }
+  .hbar-track > div { height: 100%; background: var(--accent); border-radius: 999px; }
+  .hbar-val { width: 110px; text-align: right; font-weight: 600; font-variant-numeric: tabular-nums; }
+
+  /* ---------- Formularios / modal ---------- */
+  dialog {
+    border: none; border-radius: 16px; padding: 0; width: min(640px, calc(100vw - 24px));
+    max-height: calc(100vh - 32px); background: var(--surface); color: var(--text); box-shadow: var(--shadow-lg);
+    margin: auto;
   }
-  .foto-upload .btn-upload:hover {
-    background: rgba(239,68,68,.3);
-    box-shadow: 0 0 20px rgba(239,68,68,.5);
+  dialog::backdrop { background: rgba(16,24,40,.55); backdrop-filter: blur(2px); }
+  .modal-form { display: flex; flex-direction: column; max-height: calc(100vh - 32px); }
+  .modal-h { display: flex; align-items: center; justify-content: space-between; padding: 16px 20px; border-bottom: 1px solid var(--border); }
+  .modal-h h3 { font-size: 16px; font-weight: 700; }
+  .modal-b { padding: 18px 20px; overflow-y: auto; }
+  .modal-f { display: flex; justify-content: flex-end; gap: 8px; padding: 14px 20px; border-top: 1px solid var(--border); background: var(--surface-2); border-radius: 0 0 16px 16px; }
+  .form-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 14px; }
+  .form-sec { grid-column: 1 / -1; font-size: 12px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; padding-top: 8px; border-top: 1px solid var(--border); margin-top: 4px; }
+  .form-sec:first-child { border-top: none; padding-top: 0; margin-top: 0; }
+  .field { display: flex; flex-direction: column; gap: 6px; }
+  .field.full { grid-column: 1 / -1; }
+  .field label { font-size: 13px; font-weight: 600; color: var(--text-2); }
+  .field .hint { font-size: 12px; color: var(--muted); }
+  .field input, .field select, .field textarea {
+    height: 40px; padding: 0 12px; border-radius: var(--radius-sm);
+    border: 1px solid var(--border-strong); background: var(--surface); width: 100%;
   }
-  .foto-preview {
-    width: 90px; height: 66px;
-    object-fit: cover; border-radius: 10px;
-    border: 2px solid var(--primary);
-    box-shadow: 0 0 20px rgba(239,68,68,.5);
-    display: none;
+  .field textarea { height: 72px; padding: 10px 12px; resize: vertical; }
+  .field input:focus, .field select:focus, .field textarea:focus { border-color: var(--accent); outline: 3px solid color-mix(in srgb, var(--accent) 20%, transparent); }
+  .check { flex-direction: row; align-items: center; gap: 8px; }
+  .check input { width: 18px; height: 18px; accent-color: var(--accent); }
+  .foto-box { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+  .foto-box img { width: 96px; height: 64px; object-fit: cover; border-radius: 8px; border: 1px solid var(--border); }
+
+  #toast {
+    position: fixed; left: 50%; bottom: 24px; transform: translate(-50%, 20px);
+    background: var(--text); color: var(--surface); padding: 10px 16px; border-radius: 10px;
+    font-weight: 550; box-shadow: var(--shadow-lg); opacity: 0; pointer-events: none;
+    transition: opacity .2s, transform .2s; z-index: 100; max-width: calc(100vw - 32px);
   }
-  .btn-quitar-foto {
-    background: rgba(239,68,68,.15); color: #fff;
-    border: 1.5px solid var(--primary);
-    padding: 8px 12px; border-radius: 8px;
-    font-size: 12px; font-weight: 700; cursor: pointer;
-    display: none;
+  #toast.show { opacity: 1; transform: translate(-50%, 0); }
+  #toast.error { background: var(--danger); color: #fff; }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width: 1100px) {
+    .g-4 { grid-template-columns: repeat(2, minmax(0,1fr)); }
   }
-  .btn-quitar-foto:hover { background: rgba(239,68,68,.3); }
-  .empty { text-align: center; padding: 50px 20px; color: var(--text-muted); }
-  .empty-emoji {
-    font-size: 54px; display: block; margin-bottom: 12px;
-    opacity: .7;
-    filter: drop-shadow(0 0 15px rgba(239,68,68,.5));
-  }
-  .empty-title { font-weight: 700; color: #fff; margin-bottom: 6px; font-size: 17px; }
-  .empty-sub { font-size: 14px; }
-  .toast {
-    position: fixed; bottom: 24px; left: 50%;
-    transform: translateX(-50%) translateY(100px);
-    background: #1a0808; color: #fff;
-    padding: 12px 22px; border-radius: 10px;
-    font-size: 14px; font-weight: 600;
-    border: 1.5px solid var(--primary);
-    box-shadow: 0 0 30px rgba(239,68,68,.6), 0 10px 25px rgba(0,0,0,.6);
-    opacity: 0; transition: all .3s; z-index: 1000;
-  }
-  .toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
-  ::-webkit-scrollbar { width: 10px; height: 10px; }
-  ::-webkit-scrollbar-track { background: var(--bg); }
-  ::-webkit-scrollbar-thumb { background: var(--primary-dark); border-radius: 5px; border: 2px solid var(--bg); }
-  ::-webkit-scrollbar-thumb:hover { background: var(--primary); }
-  .total-box {
-    margin-top: 20px; padding: 18px;
-    background: linear-gradient(135deg, rgba(239,68,68,.08), rgba(239,68,68,.02));
-    border: 1.5px solid var(--primary);
-    border-radius: 12px;
-    display: flex; justify-content: space-between; align-items: center;
-    flex-wrap: wrap; gap: 12px;
-    box-shadow: inset 0 0 30px rgba(239,68,68,.08);
-  }
-  .total-label {
-    font-size: 11px; color: var(--text-muted); font-weight: 700;
-    text-transform: uppercase; letter-spacing: .08em;
-  }
-  .total-value {
-    font-size: 24px; font-weight: 800; color: #fff;
-    text-shadow: 0 0 20px rgba(239,68,68,.6);
-  }
-  .notas-box {
-    background: var(--card-2);
-    border-left: 3px solid var(--primary);
-    padding: 14px 16px; border-radius: 8px;
-    font-size: 14px; margin-bottom: 24px;
-    color: #e5e5e5;
-  }
-  @media (max-width: 640px) {
-    header { padding: 22px 16px 80px; }
-    .search-box { padding: 14px; gap: 8px; }
-    .search-box input { font-size: 17px; padding: 8px; }
-    .ficha-placa { font-size: 26px; }
-    .ficha-body { padding: 18px; }
-    .ficha-foto { width: 90px; height: 65px; }
-    .marca-logo-grande { width: 60px; height: 60px; padding: 6px; }
-    .container { padding: 0 14px; }
-    .countdown-num { font-size: 48px; }
-    .countdown-tipo { font-size: 18px; }
-    .countdown { padding: 18px; gap: 14px; }
-  }
-  @media print {
-    @page { margin: 1cm; size: A4; }
-    body { background: #fff !important; color: #000 !important; padding: 0 !important; }
-    header, .search-main, .card, .toast, .ficha-actions, .btn-print, .filtros, .btn-icon { display: none !important; }
-    .container { padding: 0 !important; max-width: 100% !important; margin: 0 !important; }
-    .ficha { box-shadow: none !important; border: 1px solid #999 !important; border-radius: 6px !important; }
-    .ficha-header { background: #f0f0f0 !important; border-bottom: 2px solid #333 !important; color: #000 !important; }
-    .ficha-header::after { display: none; }
-    .ficha-placa, .ficha-sub { color: #000 !important; text-shadow: none !important; }
-    .countdown { background: #f8f8f8 !important; border-bottom: 2px solid #333 !important; color: #000 !important; }
-    .countdown-num, .countdown-tipo, .countdown-total { color: #000 !important; text-shadow: none !important; }
-    .countdown-label, .countdown-fecha, .countdown-total-label { color: #555 !important; }
-    .ficha-body, .dato, .tramite-row, .total-box, .notas-box {
-      background: #fff !important; color: #000 !important;
-      border-color: #ccc !important; box-shadow: none !important;
+  @media (max-width: 900px) {
+    .sidebar { display: none; }
+    .topbar { padding: 10px 16px; }
+    .topbar-left .brand-mark { display: grid; }
+    .topbar h1 { font-size: 16px; }
+    .content { padding: 16px 14px calc(88px + env(safe-area-inset-bottom)); }
+    .g-2, .g-3 { grid-template-columns: minmax(0,1fr); }
+    .span-2 { grid-column: auto; }
+    .bottomnav {
+      display: grid; grid-template-columns: repeat(6, 1fr);
+      position: fixed; left: 0; right: 0; bottom: 0; z-index: 30;
+      background: var(--surface); border-top: 1px solid var(--border);
+      padding: 6px 4px calc(6px + env(safe-area-inset-bottom));
     }
-    .dato { border-left: 3px solid #666 !important; }
-    .dato-value, .tramite-tipo, .tramite-importe, .total-value { color: #000 !important; text-shadow: none !important; }
-    .dato-label, .tramite-fecha, .total-label { color: #666 !important; }
-    .ficha-section-title { color: #000 !important; }
-    .ficha-section-title::after { background: #999 !important; }
-    .badge { border: 1px solid #333 !important; color: #000 !important; background: #eee !important; }
-    .badge::before { background: #000 !important; box-shadow: none !important; }
-    .tramite-row.ok { border-left-color: #0a7 !important; }
-    .tramite-row.warn { border-left-color: #b80 !important; }
-    .tramite-row.danger { border-left-color: #c00 !important; }
-    .marca-logo-grande { background: transparent !important; border: 1px solid #333 !important; filter: none !important; }
+    .bottomnav a {
+      display: flex; flex-direction: column; align-items: center; gap: 2px;
+      font-size: 10.5px; font-weight: 600; color: var(--muted); text-decoration: none; padding: 4px 0; position: relative;
+    }
+    .bottomnav a.active { color: var(--accent); }
+    .bottomnav a .dot { position: absolute; top: 2px; right: calc(50% - 16px); width: 8px; height: 8px; border-radius: 50%; background: var(--danger); }
+    .hero { flex-direction: column; align-items: stretch; }
+    .hero-photo { width: 100%; height: 170px; }
+    .select-veh { max-width: 150px; }
+    .btn-label { display: none; }
+    .hbar-name { width: 90px; }
+    .hbar-val { width: 90px; }
+    .row { padding: 12px 14px; gap: 10px; }
+  }
+  @media (max-width: 560px) {
+    .form-grid { grid-template-columns: minmax(0,1fr); }
+    .g-4 { grid-template-columns: repeat(2, minmax(0,1fr)); }
+    .kpi { padding: 12px 14px; }
+    .kpi-value { font-size: 19px; }
+    .row-actions .btn-label { display: none; }
+    .bars { gap: 3px; }
+    dialog { width: 100vw; max-height: 92vh; margin: auto 0 0; border-radius: 16px 16px 0 0; }
+    .modal-form { max-height: 92vh; }
+  }
+
+  @media print {
+    .sidebar, .topbar, .bottomnav, .no-print, .row-actions, .hero-actions { display: none !important; }
+    body { background: #fff; color: #000; }
+    .content { padding: 0; max-width: none; }
+    .card { box-shadow: none; break-inside: avoid; }
   }
 </style>
 </head>
 <body>
-
-<header>
-  <div class="header-content">
-    <div class="logo-row">
-      <div class="logo-icon">🚗</div>
+<div class="app">
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-mark" id="brandMark"></div>
       <div>
-        <h1>Mi Vehículo</h1>
-        <p>Ficha completa y seguimiento de trámites</p>
+        <div class="brand-name">Mi Vehículo</div>
+        <div class="brand-sub">Seguimiento y vencimientos</div>
       </div>
     </div>
-  </div>
-</header>
+    <nav class="nav" id="nav" aria-label="Secciones"></nav>
+    <div class="sidebar-foot">Tus datos se guardan solo en este dispositivo.</div>
+  </aside>
 
-<div class="search-main">
-  <div class="search-box">
-    <span class="icon">🔍</span>
-    <input id="buscarDominio" placeholder="Escribe tu dominio (ej: ABC123) para ver la ficha..." autocomplete="off">
+  <div class="main">
+    <header class="topbar">
+      <div class="topbar-left">
+        <div class="brand-mark" id="brandMarkMobile"></div>
+        <h1 id="viewTitle">Inicio</h1>
+      </div>
+      <div class="topbar-right">
+        <select id="vehSelect" class="select-veh" aria-label="Vehículo"></select>
+        <span id="topAction"></span>
+        <a href="#/ajustes" class="btn btn-icon btn-ghost" id="btnAjustes" title="Ajustes" aria-label="Ajustes"></a>
+      </div>
+    </header>
+    <main id="view" class="content"></main>
   </div>
+
+  <nav class="bottomnav" id="bottomnav" aria-label="Secciones"></nav>
 </div>
 
-<div class="container">
-  <div id="fichaContainer"></div>
-
-  <!-- VEHÍCULO -->
-  <div class="card collapsed" id="cardVehiculo">
-    <div class="card-header" onclick="toggleCard('cardVehiculo')">
-      <div class="card-title"><span>🚙</span> <span id="tituloVehiculo">Registrar mi Vehículo</span></div>
-      <span class="chevron">▼</span>
+<dialog id="modal">
+  <form method="dialog" class="modal-form" id="modalForm" novalidate>
+    <div class="modal-h">
+      <h3 id="modalTitle"></h3>
+      <button type="button" class="btn btn-icon btn-ghost" id="modalClose" aria-label="Cerrar"></button>
     </div>
-    <div class="card-body">
-      <div class="form-grid">
-        <div class="field"><label>Dominio / Placa *</label>
-          <input id="placa" placeholder="ABC123" maxlength="10">
-        </div>
-        <div class="field has-list"><label>Marca *</label>
-          <input id="marca" list="listaMarcas" placeholder="Ej: Toyota" autocomplete="off">
-          <datalist id="listaMarcas"></datalist>
-        </div>
-        <div class="field has-list"><label>Modelo</label>
-          <input id="modelo" list="listaModelos" placeholder="Ej: Etios" autocomplete="off">
-          <datalist id="listaModelos"></datalist>
-        </div>
-        <div class="field"><label>Año</label>
-          <select id="anio"><option value="">— Seleccionar —</option></select>
-        </div>
-        <div class="field has-list"><label>Color</label>
-          <input id="color" list="listaColores" placeholder="Ej: Rojo" autocomplete="off">
-          <datalist id="listaColores"></datalist>
-        </div>
-        <div class="field has-list"><label>Radicación</label>
-          <input id="radicacion" list="listaRadicaciones" placeholder="Ej: CABA" autocomplete="off">
-          <datalist id="listaRadicaciones"></datalist>
-        </div>
-        <div class="field has-list"><label>⛽ Combustible</label>
-          <input id="combustible" list="listaCombustibles" placeholder="Ej: Nafta" autocomplete="off">
-          <datalist id="listaCombustibles"></datalist>
-        </div>
-        <div class="field has-list"><label>⚙️ Tipo de caja</label>
-          <input id="caja" list="listaCajas" placeholder="Ej: Manual" autocomplete="off">
-          <datalist id="listaCajas"></datalist>
-        </div>
-        <div class="field"><label>N° de Chasis</label>
-          <input id="chasis" placeholder="9BR...">
-        </div>
-        <div class="field"><label>N° de Motor</label>
-          <input id="motor" placeholder="1ZZ...">
-        </div>
-        <div class="field"><label>Propietario</label>
-          <input id="propietario" placeholder="Juan Pérez">
-        </div>
-        <div class="field"><label>DNI / CUIT</label>
-          <input id="dni" placeholder="20.123.456">
-        </div>
-        <div class="field"><label>Valuación fiscal</label>
-          <input id="valuacion" type="number" placeholder="5000000">
-        </div>
-        <div class="field has-list"><label>Compañía de seguro</label>
-          <input id="seguro" list="listaSeguros" placeholder="Ej: La Caja" autocomplete="off">
-          <datalist id="listaSeguros"></datalist>
-        </div>
-        <div class="field" style="grid-column: 1/-1">
-          <label>📸 Foto del vehículo</label>
-          <div class="foto-upload">
-            <input id="foto" type="text" placeholder="Pegá una URL o subí una foto →">
-            <label class="btn-upload">
-              📁 Subir desde el dispositivo
-              <input type="file" id="fotoFile" accept="image/*" style="display:none" onchange="cargarFoto(event)">
-            </label>
-            <img id="fotoPreview" class="foto-preview" alt="Preview">
-            <button type="button" class="btn-quitar-foto" id="btnQuitarFoto" onclick="quitarFoto()">✕ Quitar</button>
-          </div>
-        </div>
-      </div>
-
-      <div class="ficha-section-title" style="margin-top:8px">🛣️ Mantenimiento</div>
-      <div class="form-grid">
-        <div class="field"><label>Kilometraje actual</label>
-          <input id="kmActual" type="number" placeholder="Ej: 45000">
-        </div>
-        <div class="field"><label>Próximo service (km)</label>
-          <input id="kmProximoService" type="number" placeholder="Ej: 50000">
-        </div>
-        <div class="field"><label>Próximo service (fecha)</label>
-          <input id="fechaProximoService" type="date">
-        </div>
-      </div>
-
-      <div class="ficha-section-title" style="margin-top:8px">💰 Cuota del seguro</div>
-      <div class="form-grid">
-        <div class="field"><label>Monto cuota mensual (ARS)</label>
-          <input id="seguroMensual" type="number" placeholder="Ej: 35000" step="0.01">
-        </div>
-        <div class="field"><label>Próximo vencimiento de cuota</label>
-          <input id="fechaVencimientoCuota" type="date">
-        </div>
-      </div>
-
-      <div class="form-grid">
-        <div class="field" style="grid-column: 1/-1">
-          <label>Notas del vehículo</label>
-          <input id="notasVeh" placeholder="Ej: tiene GNC, cubiertas nuevas">
-        </div>
-      </div>
-
-      <div style="display:flex;justify-content:flex-end;gap:8px">
-        <button class="btn-outline" onclick="cancelarEdicion()" id="btnCancelar" style="display:none">Cancelar</button>
-        <button class="btn-primary" onclick="guardarVehiculo()" id="btnGuardarVeh">💾 Guardar Vehículo</button>
-      </div>
+    <div class="modal-b" id="modalBody"></div>
+    <div class="modal-f">
+      <button type="button" class="btn" id="modalCancel">Cancelar</button>
+      <button type="submit" class="btn btn-primary" id="modalSubmit">Guardar</button>
     </div>
-  </div>
+  </form>
+</dialog>
 
-  <!-- TRÁMITE -->
-  <div class="card collapsed" id="cardTramite">
-    <div class="card-header" onclick="toggleCard('cardTramite')">
-      <div class="card-title"><span>📄</span> Registrar Trámite / Documento</div>
-      <span class="chevron">▼</span>
-    </div>
-    <div class="card-body">
-      <div class="form-grid">
-        <div class="field"><label>Vehículo</label>
-          <select id="vehiculoSel"></select>
-        </div>
-        <div class="field"><label>Tipo de trámite</label>
-          <select id="tipoDoc">
-            <option value="">-- Selecciona vehículo primero --</option>
-          </select>
-        </div>
-        <div class="field"><label>Fecha de vencimiento</label>
-          <input id="fechaVenc" type="date">
-        </div>
-        <div class="field"><label>Importe (ARS)</label>
-          <input id="importe" type="number" placeholder="0" step="0.01">
-        </div>
-        <div class="field" style="grid-column: 1/-1">
-          <label>Notas (opcional)</label>
-          <input id="notas" placeholder="Ej: pagado en Banco Nación, comprobante 1234">
-        </div>
-      </div>
-      <div style="display:flex;justify-content:flex-end">
-        <button class="btn-primary" onclick="agregarTramite()">➕ Guardar Trámite</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- BACKUP -->
-  <div class="card">
-    <div class="card-header" style="cursor:default">
-      <div class="card-title"><span>💾</span> Backup de datos</div>
-    </div>
-    <div class="card-body" style="display:flex;flex-direction:row;gap:10px;flex-wrap:wrap">
-      <button class="btn-outline" onclick="exportar()">💾 Exportar datos</button>
-      <button class="btn-outline" onclick="document.getElementById('importFile').click()">📂 Importar datos</button>
-      <input type="file" id="importFile" accept=".json" style="display:none" onchange="importar(event)">
-    </div>
-  </div>
-</div>
-
-<div class="toast" id="toast"></div>
+<input type="file" id="importFile" accept="application/json,.json" hidden>
+<div id="toast" role="status" aria-live="polite"></div>
 
 <script>
+'use strict';
 // ============================================================
-// LOGOS DE MARCAS
+// DATOS DE REFERENCIA (marcas, modelos, colores, etc.)
 // ============================================================
 const LOGOS = {
   "Toyota": "toyota", "Volkswagen": "volkswagen", "BMW": "bmw", "Mercedes-Benz": "mercedes",
@@ -750,27 +447,6 @@ const LOGOS = {
   "Chrysler": "chrysler", "Hummer": "hummer"
 };
 
-function getLogoURL(marca) {
-  if (!marca) return null;
-  const key = Object.keys(LOGOS).find(k => k.toLowerCase() === marca.toLowerCase().trim());
-  if (!key) return null;
-  return `https://cdn.simpleicons.org/${LOGOS[key]}/ef4444`;
-}
-
-// ============================================================
-// TIPOS DE TRÁMITE
-// ============================================================
-const TIPOS_TRAMITE = [
-  "SEGURO DE PATENTE",
-  "SEGURO DEL AUTOMOTOR",
-  "EXTINTOR",
-  "RTO",
-  "LICENCIA DE CONDUCIR"
-];
-
-// ============================================================
-// BASE DE DATOS
-// ============================================================
 const MARCAS = {
   "Toyota": ["Etios", "Etios Sedán", "Etios Cross", "Etios X", "Etios XEI", "Etios XLS", "Corolla", "Corolla Cross", "Yaris", "Yaris Sedán", "Hilux", "SW4", "RAV4", "Camry", "Prius", "Land Cruiser", "Hiace", "Fortuner", "C-HR", "4Runner"],
   "Volkswagen": ["Gol", "Gol Trend", "Voyage", "Saveiro", "Amarok", "Polo", "Virtus", "T-Cross", "Nivus", "Vento", "Golf", "Passat", "Tiguan", "Suran", "Fox", "Up!", "Bora", "Pointer", "Senda", "Constellation"],
@@ -835,605 +511,990 @@ const SEGUROS = ["La Caja", "Sancor Seguros", "Zurich", "Mapfre", "Federación P
 const COMBUSTIBLES = ["Nafta", "Nafta Súper", "Nafta Premium", "Diésel", "Diésel Premium", "GNC", "Nafta + GNC", "Diésel + GNC", "Híbrido (HEV)", "Híbrido Enchufable (PHEV)", "Eléctrico (BEV)", "Flex (Nafta/Etanol)", "Otro"];
 const CAJAS = ["Manual 5 velocidades", "Manual 6 velocidades", "Automática 4 velocidades", "Automática 5 velocidades", "Automática 6 velocidades", "Automática 7 velocidades", "Automática 8 velocidades", "Automática 9 velocidades", "CVT", "CVT con modo manual", "Doble Embrague (DCT/DSG)", "Automática", "Manual", "Otro"];
 
-const AÑO_MIN = 1990;
-const AÑO_MAX = new Date().getFullYear() + 1;
+// ============================================================
+// LISTAS PROPIAS DE LA APP
+// ============================================================
+const TIPOS_TRAMITE = [
+  "SEGURO DE PATENTE", "SEGURO DEL AUTOMOTOR", "EXTINTOR", "RTO", "LICENCIA DE CONDUCIR",
+  "PATENTE (IMPUESTO AUTOMOTOR)", "OBLEA GNC", "CÉDULA AZUL", "VTV"
+];
+const TIPOS_SERVICE = [
+  "Service completo", "Cambio de aceite y filtro", "Filtro de aire", "Filtro de combustible",
+  "Filtro de habitáculo", "Correa de distribución", "Bujías", "Frenos", "Cubiertas",
+  "Alineación y balanceo", "Batería", "Amortiguadores", "Embrague", "Aire acondicionado", "Otro"
+];
+const CATEGORIAS_GASTO = [
+  "Lavado", "Estacionamiento", "Cochera", "Peaje", "Multa", "Reparación", "Repuestos",
+  "Accesorios", "Seguro", "Patente", "Otro"
+];
+const MESES = ["Ene","Feb","Mar","Abr","May","Jun","Jul","Ago","Sep","Oct","Nov","Dic"];
+const INTERVALO_SERVICE_KM = 10000;
 
-function llenarDatalist(id, arr) {
-  document.getElementById(id).innerHTML = arr.map(x => `<option value="${x}"></option>`).join('');
-}
-function llenarAños() {
-  const sel = document.getElementById('anio');
-  sel.innerHTML = '<option value="">— Seleccionar —</option>';
-  for (let y = AÑO_MAX; y >= AÑO_MIN; y--) sel.innerHTML += `<option value="${y}">${y}</option>`;
-}
-llenarDatalist('listaMarcas', Object.keys(MARCAS));
-llenarDatalist('listaColores', COLORES);
-llenarDatalist('listaRadicaciones', RADICACIONES);
-llenarDatalist('listaSeguros', SEGUROS);
-llenarDatalist('listaCombustibles', COMBUSTIBLES);
-llenarDatalist('listaCajas', CAJAS);
-llenarAños();
+// ============================================================
+// ÍCONOS
+// ============================================================
+const ICONOS = {
+  inicio: '<path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',
+  auto: '<path d="M3 17v-4l2.2-5.6A2 2 0 0 1 7.1 6h9.8a2 2 0 0 1 1.9 1.4L21 13v4"/><path d="M3 13h18"/><path d="M3 17h18"/><path d="M5 17v2.5M19 17v2.5"/><circle cx="7.5" cy="15" r=".6"/><circle cx="16.5" cy="15" r=".6"/>',
+  tramite: '<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/>',
+  service: '<path d="M14.7 6.3a4 4 0 0 0-5.3 5.3L3.5 17.5a1.5 1.5 0 0 0 0 2.1l.9.9a1.5 1.5 0 0 0 2.1 0l5.9-5.9a4 4 0 0 0 5.3-5.3l-2.6 2.6-2.3-.6-.6-2.3z"/>',
+  combustible: '<path d="M4 21V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v16"/><path d="M3 21h12"/><path d="M7 7h4"/><path d="M14 10h2a2 2 0 0 1 2 2v4a1.5 1.5 0 0 0 3 0V8.5L18 6"/>',
+  gastos: '<path d="M4 20V11M10 20V5M16 20v-6M21 20H3"/>',
+  ajustes: '<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>',
+  mas: '<path d="M12 5v14M5 12h14"/>',
+  editar: '<path d="M4 20h4L19 9a2.1 2.1 0 0 0-3-3L5 17z"/>',
+  borrar: '<path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/>',
+  alerta: '<path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9 2.4 18a2 2 0 0 0 1.7 3h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/>',
+  ok: '<circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/>',
+  calendario: '<rect x="4" y="5" width="16" height="16" rx="2"/><path d="M4 10h16M8 3v4M16 3v4"/>',
+  descargar: '<path d="M12 4v11M7 10l5 5 5-5M5 20h14"/>',
+  subir: '<path d="M12 20V9M7 14l5-5 5 5M5 4h14"/>',
+  imprimir: '<path d="M6 9V3h12v6"/><path d="M6 18H4v-7h16v7h-2"/><path d="M6 14h12v7H6z"/>',
+  renovar: '<path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/>',
+  km: '<path d="M3.5 18a10 10 0 1 1 17 0"/><path d="m12 14 4-5"/><circle cx="12" cy="14" r="1"/>',
+  cerrar: '<path d="M6 6l12 12M18 6 6 18"/>',
+  escudo: '<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/>',
+  persona: '<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
+  nota: '<path d="M5 4h14v12l-4 4H5z"/><path d="M15 20v-4h4M9 9h6M9 13h4"/>',
+  info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/>',
+  pagar: '<rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h3"/>',
+  foto: '<rect x="3" y="5" width="18" height="15" rx="2"/><circle cx="9" cy="11" r="2"/><path d="m21 17-5-5-9 8"/>',
+  instalar: '<rect x="7" y="2" width="10" height="20" rx="2"/><path d="M12 7v7M9 11l3 3 3-3"/>',
+  tema: '<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>'
+};
+function ic(nombre, extra) { return `<svg class="i${extra ? ' ' + extra : ''}" viewBox="0 0 24 24" aria-hidden="true">${ICONOS[nombre] || ''}</svg>`; }
 
+// ============================================================
+// UTILIDADES
+// ============================================================
+const $ = (s, r = document) => r.querySelector(s);
+function esc(s) {
+  return String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+}
+function num(v) { const n = parseFloat(String(v ?? '').replace(',', '.')); return isFinite(n) ? n : 0; }
+function tieneNum(v) { return v !== '' && v != null && isFinite(parseFloat(String(v).replace(',', '.'))); }
+function money(n) { if (!tieneNum(n)) return '—'; return '$ ' + Number(num(n)).toLocaleString('es-AR', { maximumFractionDigits: 0 }); }
+function fnum(n, dec = 0) { return Number(n).toLocaleString('es-AR', { maximumFractionDigits: dec, minimumFractionDigits: dec }); }
+function toISO(d) { return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
+function hoyISO() { return toISO(new Date()); }
+function fecha(iso) { if (!iso) return '—'; const p = String(iso).split('-'); return p.length === 3 ? `${p[2]}/${p[1]}/${p[0]}` : esc(iso); }
+function dias(iso) { const h = new Date(); h.setHours(0, 0, 0, 0); const v = new Date(iso + 'T00:00:00'); return Math.round((v - h) / 86400000); }
+function sumarMeses(iso, m) {
+  const d = new Date((iso || hoyISO()) + 'T00:00:00'); const dia = d.getDate();
+  d.setMonth(d.getMonth() + m); if (d.getDate() !== dia) d.setDate(0); return toISO(d);
+}
+function estado(d) {
+  if (d < 0) return { c: 'danger', t: 'Vencido' };
+  if (d <= 30) return { c: 'warn', t: 'Por vencer' };
+  return { c: 'ok', t: 'Vigente' };
+}
+function textoDias(d) {
+  if (d === 0) return 'Vence hoy';
+  if (d === 1) return 'Vence mañana';
+  if (d > 1) return `Faltan ${d} días`;
+  if (d === -1) return 'Venció ayer';
+  return `Venció hace ${-d} días`;
+}
+function uid() { return Date.now() * 1000 + Math.floor(Math.random() * 1000); }
+function fechaDeId(id) { const ms = id > 1e14 ? Math.floor(id / 1000) : id; const d = new Date(ms); return isNaN(d) ? hoyISO() : toISO(d); }
+function toast(msg, tipo) {
+  const t = $('#toast'); t.textContent = msg; t.className = 'show' + (tipo === 'error' ? ' error' : '');
+  clearTimeout(toast._t); toast._t = setTimeout(() => t.className = '', 2800);
+}
+function getLogoURL(marca) {
+  if (!marca) return null;
+  const key = Object.keys(LOGOS).find(k => k.toLowerCase() === marca.toLowerCase().trim());
+  if (!key) return null;
+  const color = document.documentElement.dataset.theme === 'dark' ? 'e5e7eb' : '1f2937';
+  return `https://cdn.simpleicons.org/${LOGOS[key]}/${color}`;
+}
+
+// ============================================================
+// DATOS (compatibles con la versión anterior)
+// ============================================================
+const KEY = 'misVehiculos';
+const KEY_PREFS = 'misVehiculos_prefs';
+function vacio() { return { version: 2, vehiculos: [], tramites: [], services: [], cargas: [], gastos: [] }; }
+function normalizar(d) {
+  const out = Object.assign(vacio(), d && typeof d === 'object' ? d : {});
+  ['vehiculos', 'tramites', 'services', 'cargas', 'gastos'].forEach(k => { if (!Array.isArray(out[k])) out[k] = []; });
+  out.version = 2;
+  return out;
+}
+function cargarDatos() {
+  let raw = null;
+  try { raw = localStorage.getItem(KEY); } catch (e) { /* sin acceso */ }
+  if (!raw) return vacio();
+  let d;
+  try { d = JSON.parse(raw); } catch (e) {
+    try { localStorage.setItem(KEY + '_ilegible_' + Date.now(), raw); } catch (_) {}
+    return vacio();
+  }
+  if (!d.version || d.version < 2) {
+    // Copia intacta de los datos de la versión anterior, por las dudas.
+    try { if (!localStorage.getItem(KEY + '_respaldo_v1')) localStorage.setItem(KEY + '_respaldo_v1', raw); } catch (e) {}
+  }
+  return normalizar(d);
+}
+function cargarPrefs() {
+  try { return Object.assign({ tema: 'auto', vehActual: null, ultimoBackup: null }, JSON.parse(localStorage.getItem(KEY_PREFS) || '{}')); }
+  catch (e) { return { tema: 'auto', vehActual: null, ultimoBackup: null }; }
+}
+let data = cargarDatos();
+let prefs = cargarPrefs();
+function guardar() {
+  try { localStorage.setItem(KEY, JSON.stringify(data)); return true; }
+  catch (e) { toast('No hay espacio para guardar. Probá con una foto más liviana o exportá una copia.', 'error'); return false; }
+}
+function guardarPrefs() { try { localStorage.setItem(KEY_PREFS, JSON.stringify(prefs)); } catch (e) {} }
+
+// ============================================================
+// CONSULTAS
+// ============================================================
+function veh() { return data.vehiculos.find(v => v.id === prefs.vehActual) || data.vehiculos[0] || null; }
+function deVeh(arr, v) { return v ? arr.filter(x => x.vehiculoId === v.id) : []; }
+function kmDe(v) {
+  let k = num(v.kmActual);
+  deVeh(data.services, v).forEach(s => { k = Math.max(k, num(s.km)); });
+  deVeh(data.cargas, v).forEach(c => { k = Math.max(k, num(c.km)); });
+  return k;
+}
+function tramitesActuales(v) {
+  return deVeh(data.tramites, v).filter(t => !t.renovado)
+    .map(t => ({ ...t, d: dias(t.fecha), est: estado(dias(t.fecha)) }))
+    .sort((a, b) => a.d - b.d);
+}
+function tramitesHistorial(v) {
+  return deVeh(data.tramites, v).filter(t => t.renovado).sort((a, b) => String(b.fecha).localeCompare(String(a.fecha)));
+}
+function infoService(v) {
+  const km = kmDe(v);
+  const prox = num(v.kmProximoService);
+  const ult = deVeh(data.services, v).filter(s => tieneNum(s.km)).sort((a, b) => num(b.km) - num(a.km))[0] || null;
+  const d = v.fechaProximoService ? dias(v.fechaProximoService) : null;
+  if (!prox && d === null) return { km, ult, hay: false };
+  const faltan = prox ? prox - km : null;
+  let c = 'ok';
+  if ((faltan !== null && faltan <= 0) || (d !== null && d < 0)) c = 'danger';
+  else if ((faltan !== null && faltan <= 1000) || (d !== null && d <= 30)) c = 'warn';
+  let pct = null;
+  if (prox) {
+    const base = ult ? num(ult.km) : Math.max(0, prox - INTERVALO_SERVICE_KM);
+    const tramo = prox - base;
+    pct = tramo > 0 ? Math.min(100, Math.max(0, (km - base) / tramo * 100)) : 100;
+  }
+  return { km, prox, faltan, d, c, pct, ult, hay: true };
+}
+// Lista unificada de vencimientos con fecha (trámites, service, cuota del seguro).
+function vencimientos(v) {
+  const out = tramitesActuales(v).map(t => ({ clave: 't' + t.id, icono: 'tramite', titulo: t.tipo, fecha: t.fecha, d: t.d, est: t.est, monto: t.importe }));
+  if (v.fechaProximoService) {
+    const d = dias(v.fechaProximoService);
+    out.push({ clave: 'svc', icono: 'service', titulo: 'Service', fecha: v.fechaProximoService, d, est: estado(d) });
+  }
+  if (v.fechaVencimientoCuota) {
+    const d = dias(v.fechaVencimientoCuota);
+    out.push({ clave: 'cuota', icono: 'escudo', titulo: 'Cuota del seguro', fecha: v.fechaVencimientoCuota, d, est: estado(d), monto: v.seguroMensual });
+  }
+  return out.sort((a, b) => a.d - b.d);
+}
+function alertas(v) {
+  const lista = vencimientos(v).filter(x => x.est.c !== 'ok');
+  const s = infoService(v);
+  if (s.hay && s.faltan !== null && s.faltan <= 1000 && !lista.find(x => x.clave === 'svc' && x.est.c === 'danger')) {
+    const c = s.faltan <= 0 ? 'danger' : 'warn';
+    lista.push({ clave: 'svckm', icono: 'km', titulo: 'Service por kilometraje', d: null, est: { c, t: c === 'danger' ? 'Vencido' : 'Por vencer' },
+      detalle: s.faltan <= 0 ? `Te pasaste ${fnum(-s.faltan)} km` : `Faltan ${fnum(s.faltan)} km` });
+  }
+  return lista.sort((a, b) => (a.est.c === 'danger' ? 0 : 1) - (b.est.c === 'danger' ? 0 : 1));
+}
+function consumos(v) {
+  const cs = deVeh(data.cargas, v).filter(c => num(c.km) > 0 && num(c.litros) > 0)
+    .sort((a, b) => num(a.km) - num(b.km) || String(a.fecha).localeCompare(String(b.fecha)));
+  const res = {}; let ultLleno = null, litros = 0;
+  for (const c of cs) {
+    if (ultLleno) litros += num(c.litros);
+    if (c.lleno) {
+      if (ultLleno) {
+        const km = num(c.km) - num(ultLleno.km);
+        if (km > 0) res[c.id] = { l100: litros / km * 100, km, litros };
+      }
+      ultLleno = c; litros = 0;
+    }
+  }
+  const tramos = Object.values(res);
+  const kmT = tramos.reduce((s, x) => s + x.km, 0), lT = tramos.reduce((s, x) => s + x.litros, 0);
+  return { porCarga: res, promedio: kmT > 0 ? lT / kmT * 100 : null, kmMedidos: kmT };
+}
+function movimientos(v) {
+  const out = [];
+  deVeh(data.tramites, v).forEach(t => { if (num(t.importe)) out.push({ fecha: t.fechaPago || fechaDeId(t.id), cat: 'Trámites', monto: num(t.importe), detalle: t.tipo }); });
+  deVeh(data.services, v).forEach(s => { if (num(s.costo)) out.push({ fecha: s.fecha, cat: 'Mantenimiento', monto: num(s.costo), detalle: s.tipo }); });
+  deVeh(data.cargas, v).forEach(c => { if (num(c.total)) out.push({ fecha: c.fecha, cat: 'Combustible', monto: num(c.total), detalle: c.estacion || 'Carga' }); });
+  deVeh(data.gastos, v).forEach(g => { if (num(g.monto)) out.push({ fecha: g.fecha, cat: g.categoria || 'Otro', monto: num(g.monto), detalle: g.notas || g.categoria }); });
+  return out.filter(m => m.fecha);
+}
+
+// ============================================================
+// NAVEGACIÓN
+// ============================================================
+const VISTAS = [
+  { id: 'inicio', nombre: 'Inicio', icono: 'inicio', titulo: 'Inicio' },
+  { id: 'vehiculo', nombre: 'Vehículo', icono: 'auto', titulo: 'Ficha del vehículo' },
+  { id: 'tramites', nombre: 'Trámites', icono: 'tramite', titulo: 'Trámites y vencimientos' },
+  { id: 'service', nombre: 'Service', icono: 'service', titulo: 'Mantenimiento' },
+  { id: 'combustible', nombre: 'Combustible', icono: 'combustible', titulo: 'Combustible' },
+  { id: 'gastos', nombre: 'Gastos', icono: 'gastos', titulo: 'Gastos' },
+  { id: 'ajustes', nombre: 'Ajustes', icono: 'ajustes', titulo: 'Ajustes y copias de seguridad' }
+];
+let filtroTramites = 'todos';
+let anioGastos = new Date().getFullYear();
+let verHistorial = false;
+
+function vistaActual() {
+  const id = (location.hash.match(/^#\/(\w+)/) || [])[1];
+  return VISTAS.find(x => x.id === id) || VISTAS[0];
+}
+function render() {
+  aplicarTema();
+  const vista = vistaActual();
+  const v = veh();
+  const nAlertas = v ? alertas(v).length : 0;
+  $('#nav').innerHTML = VISTAS.map(x => `<a href="#/${x.id}" class="${x.id === vista.id ? 'active' : ''}">${ic(x.icono)}<span>${x.nombre}</span>${x.id === 'inicio' && nAlertas ? `<span class="count">${nAlertas}</span>` : ''}</a>`).join('');
+  $('#bottomnav').innerHTML = VISTAS.filter(x => x.id !== 'ajustes').map(x => `<a href="#/${x.id}" class="${x.id === vista.id ? 'active' : ''}">${ic(x.icono)}<span>${x.nombre}</span>${x.id === 'inicio' && nAlertas ? '<span class="dot"></span>' : ''}</a>`).join('');
+  $('#viewTitle').textContent = vista.titulo;
+  document.title = `${vista.titulo} · Mi Vehículo`;
+
+  const sel = $('#vehSelect');
+  sel.style.display = data.vehiculos.length ? '' : 'none';
+  sel.innerHTML = data.vehiculos.map(x => `<option value="${x.id}" ${v && x.id === v.id ? 'selected' : ''}>${esc(x.placa)} · ${esc(x.marca)} ${esc(x.modelo || '')}</option>`).join('') + '<option value="nuevo">+ Agregar otro vehículo</option>';
+
+  const acciones = {
+    vehiculo: v ? `<button class="btn btn-primary" onclick="App.formVehiculo(${v.id})">${ic('editar')}<span class="btn-label">Editar</span></button>` : '',
+    tramites: v ? `<button class="btn btn-primary" onclick="App.formTramite()">${ic('mas')}<span class="btn-label">Nuevo trámite</span></button>` : '',
+    service: v ? `<button class="btn btn-primary" onclick="App.formService()">${ic('mas')}<span class="btn-label">Registrar service</span></button>` : '',
+    combustible: v ? `<button class="btn btn-primary" onclick="App.formCarga()">${ic('mas')}<span class="btn-label">Nueva carga</span></button>` : '',
+    gastos: v ? `<button class="btn btn-primary" onclick="App.formGasto()">${ic('mas')}<span class="btn-label">Nuevo gasto</span></button>` : ''
+  };
+  $('#topAction').innerHTML = acciones[vista.id] || '';
+
+  const vistaFn = { inicio: vInicio, vehiculo: vVehiculo, tramites: vTramites, service: vService, combustible: vCombustible, gastos: vGastos, ajustes: vAjustes }[vista.id];
+  $('#view').innerHTML = (!v && vista.id !== 'ajustes') ? vBienvenida() : vistaFn(v);
+}
+
+// ============================================================
+// VISTAS
+// ============================================================
+function vacioHTML(icono, titulo, texto, boton) {
+  return `<div class="empty"><div class="empty-icon">${ic(icono)}</div><h3>${titulo}</h3><p>${texto}</p>${boton || ''}</div>`;
+}
+function vBienvenida() {
+  return `<div class="card">${vacioHTML('auto', 'Registrá tu primer vehículo',
+    'Cargá los datos de tu auto o moto y llevá el control de trámites, service, combustible y gastos. Todo queda guardado en este dispositivo.',
+    `<div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap">
+      <button class="btn btn-primary" onclick="App.formVehiculo()">${ic('mas')}Registrar vehículo</button>
+      <button class="btn" onclick="App.importar()">${ic('subir')}Importar copia de seguridad</button>
+    </div>`)}</div>`;
+}
+function placaHTML(placa) {
+  return `<div class="plate"><div class="plate-top">REPÚBLICA ARGENTINA</div><div class="plate-num">${esc(placa)}</div></div>`;
+}
+function fotoHTML(v) {
+  return v.foto ? `<img class="hero-photo" src="${esc(v.foto)}" alt="Foto del vehículo" onerror="this.outerHTML='<div class=&quot;hero-photo&quot;></div>'">`
+    : `<div class="hero-photo" title="Sin foto">${ic('foto')}</div>`;
+}
+function logoHTML(v) {
+  const url = getLogoURL(v.marca);
+  return url ? `<img src="${url}" alt="" onerror="this.remove()">` : '';
+}
+function heroHTML(v, conAcciones) {
+  return `<div class="card hero">
+    ${fotoHTML(v)}
+    <div class="hero-info">
+      ${placaHTML(v.placa)}
+      <div class="hero-title">${logoHTML(v)}<span>${esc(v.marca)} ${esc(v.modelo || '')}</span></div>
+      <div class="hero-meta">${[v.anio, v.color, v.combustible].filter(Boolean).map(esc).join(' · ') || 'Completá los datos en la ficha'}</div>
+    </div>
+    ${conAcciones || ''}
+  </div>`;
+}
+function filaVencimiento(x) {
+  return `<li class="row">
+    <div class="row-icon ${x.est.c}">${ic(x.icono)}</div>
+    <div class="row-main"><div class="row-title">${esc(x.titulo)}</div><div class="row-sub">${x.fecha ? 'Vence el ' + fecha(x.fecha) : esc(x.detalle || '')}</div></div>
+    <div class="row-end">${x.d !== null && x.d !== undefined ? `<div class="small" style="font-weight:600">${textoDias(x.d)}</div>` : ''}<span class="badge ${x.est.c}">${x.est.t}</span></div>
+  </li>`;
+}
+
+function vInicio(v) {
+  const al = alertas(v);
+  const venc = vencimientos(v);
+  const s = infoService(v);
+  const cons = consumos(v);
+  const anio = new Date().getFullYear();
+  const gastoAnio = movimientos(v).filter(m => m.fecha.startsWith(String(anio))).reduce((a, m) => a + m.monto, 0);
+  const prox = venc.find(x => x.d >= 0) || venc[0];
+  const nVencidos = venc.filter(x => x.est.c === 'danger').length;
+  const nPorVencer = venc.filter(x => x.est.c === 'warn').length;
+  const backupViejo = !prefs.ultimoBackup || dias(prefs.ultimoBackup) < -30;
+
+  return `<div class="stack">
+    ${heroHTML(v, `<div class="hero-actions no-print">
+      <button class="btn" onclick="App.formKm()">${ic('km')}Actualizar km</button>
+      <button class="btn" onclick="location.hash='#/vehiculo'">${ic('auto')}Ver ficha</button>
+    </div>`)}
+
+    <div class="grid g-4">
+      <div class="card kpi"><div class="kpi-label">${ic('km')}Kilometraje</div><div class="kpi-value">${s.km ? fnum(s.km) + ' km' : '—'}</div><div class="kpi-sub">${s.hay && s.faltan !== null ? (s.faltan > 0 ? `Service en ${fnum(s.faltan)} km` : 'Service vencido') : 'Sin próximo service'}</div></div>
+      <div class="card kpi ${prox ? prox.est.c : ''}"><div class="kpi-label">${ic('calendario')}Próximo vencimiento</div><div class="kpi-value">${prox ? (prox.d < 0 ? 'Vencido' : prox.d === 0 ? 'Hoy' : prox.d + ' días') : '—'}</div><div class="kpi-sub">${prox ? esc(prox.titulo) + ' · ' + fecha(prox.fecha) : 'Sin vencimientos cargados'}</div></div>
+      <div class="card kpi ${nVencidos ? 'danger' : nPorVencer ? 'warn' : 'ok'}"><div class="kpi-label">${ic('tramite')}Estado de trámites</div><div class="kpi-value">${nVencidos ? nVencidos + ' vencido' + (nVencidos > 1 ? 's' : '') : nPorVencer ? nPorVencer + ' por vencer' : 'Al día'}</div><div class="kpi-sub">${venc.length} vencimiento${venc.length === 1 ? '' : 's'} en seguimiento</div></div>
+      <div class="card kpi"><div class="kpi-label">${ic('gastos')}Gastos ${anio}</div><div class="kpi-value">${money(gastoAnio)}</div><div class="kpi-sub">${cons.promedio ? `Consumo ${fnum(cons.promedio, 1)} L/100 km` : 'Cargá combustible para ver el consumo'}</div></div>
+    </div>
+
+    ${backupViejo && (data.tramites.length || data.services.length || data.cargas.length) ? `<div class="callout warn no-print">${ic('alerta')}<div class="grow"><b>Hacé una copia de seguridad.</b> Tus datos están solo en este dispositivo${prefs.ultimoBackup ? ' y la última copia es del ' + fecha(prefs.ultimoBackup) : ''}.</div><button class="btn btn-sm" onclick="App.exportar()">Descargar copia</button></div>` : ''}
+
+    <div class="grid g-2">
+      <div class="card">
+        <div class="card-h"><h2>${ic('alerta')}Requiere atención</h2>${al.length ? `<span class="badge danger plain">${al.length}</span>` : ''}</div>
+        ${al.length ? `<ul class="list">${al.map(x => filaVencimiento(x).replace('</li>', accionAlerta(x, v) + '</li>')).join('')}</ul>`
+          : vacioHTML('ok', 'Todo en orden', 'No tenés vencimientos en los próximos 30 días.')}
+      </div>
+      <div class="card">
+        <div class="card-h"><h2>${ic('calendario')}Próximos vencimientos</h2><button class="btn btn-sm btn-ghost no-print" onclick="App.exportarCalendario()" title="Agregar los vencimientos a tu calendario">${ic('descargar')}<span class="btn-label">Calendario</span></button></div>
+        ${venc.length ? `<ul class="list">${venc.slice(0, 6).map(filaVencimiento).join('')}</ul>`
+          : vacioHTML('calendario', 'Sin vencimientos', 'Cargá tus trámites para ver cuándo vence cada uno.', `<button class="btn btn-primary" onclick="App.formTramite()">${ic('mas')}Nuevo trámite</button>`)}
+      </div>
+    </div>
+
+    ${s.hay ? `<div class="card">
+      <div class="card-h"><h2>${ic('service')}Próximo service</h2><button class="btn btn-sm no-print" onclick="App.formService()">${ic('mas')}Registrar service</button></div>
+      <div class="card-b">
+        <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:10px">
+          <div><b>${s.prox ? fnum(s.prox) + ' km' : 'Sin km definido'}</b>${v.fechaProximoService ? ` <span class="muted">· o el ${fecha(v.fechaProximoService)}</span>` : ''}</div>
+          <span class="badge ${s.c}">${s.c === 'danger' ? 'Vencido' : s.c === 'warn' ? 'Se acerca' : 'En término'}</span>
+        </div>
+        ${s.pct !== null ? `<div class="progress ${s.c}"><div style="width:${s.pct.toFixed(0)}%"></div></div>
+        <div class="small muted" style="margin-top:6px">${s.ult ? `Último service: ${fecha(s.ult.fecha)} a los ${fnum(num(s.ult.km))} km` : 'Todavía no registraste un service'}</div>` : ''}
+      </div>
+    </div>` : ''}
+  </div>`;
+}
+function accionAlerta(x, v) {
+  if (x.clave === 'cuota' && tieneNum(v.seguroMensual)) return `<button class="btn btn-sm no-print" onclick="App.pagarCuota()">${ic('pagar')}<span class="btn-label">Pagué</span></button>`;
+  if (x.clave.startsWith('t')) return `<button class="btn btn-sm no-print" onclick="App.renovar(${x.clave.slice(1)})">${ic('renovar')}<span class="btn-label">Renovar</span></button>`;
+  if (x.clave === 'svc' || x.clave === 'svckm') return `<button class="btn btn-sm no-print" onclick="App.formService()">${ic('mas')}<span class="btn-label">Service</span></button>`;
+  return '';
+}
+
+function spec(label, valor) {
+  const vacio = valor === undefined || valor === null || valor === '' || valor === '—';
+  return `<div class="spec"><div class="spec-label">${label}</div><div class="spec-value ${vacio ? 'empty-v' : ''}">${vacio ? '—' : valor}</div></div>`;
+}
+function vVehiculo(v) {
+  const s = infoService(v);
+  const cuotaD = v.fechaVencimientoCuota ? dias(v.fechaVencimientoCuota) : null;
+  return `<div class="stack">
+    ${heroHTML(v, `<div class="hero-actions">
+      <button class="btn" onclick="App.formVehiculo(${v.id})">${ic('editar')}Editar</button>
+      <button class="btn" onclick="window.print()">${ic('imprimir')}Imprimir</button>
+      <button class="btn btn-danger" onclick="App.eliminarVehiculo(${v.id})" title="Eliminar vehículo">${ic('borrar')}</button>
+    </div>`)}
+    <div class="card">
+      <div class="card-h"><h2>${ic('auto')}Datos del vehículo</h2></div>
+      <div class="specs">
+        ${spec('Dominio', esc(v.placa))}${spec('Marca', esc(v.marca))}${spec('Modelo', esc(v.modelo))}${spec('Año', esc(v.anio))}
+        ${spec('Color', esc(v.color))}${spec('Combustible', esc(v.combustible))}${spec('Caja', esc(v.caja))}${spec('Radicación', esc(v.radicacion))}
+        ${spec('N° de chasis', esc(v.chasis))}${spec('N° de motor', esc(v.motor))}${spec('Valuación fiscal', tieneNum(v.valuacion) ? money(v.valuacion) : '')}${spec('Kilometraje', s.km ? fnum(s.km) + ' km' : '')}
+      </div>
+    </div>
+    <div class="grid g-2">
+      <div class="card">
+        <div class="card-h"><h2>${ic('escudo')}Seguro</h2>${tieneNum(v.seguroMensual) && v.fechaVencimientoCuota ? `<button class="btn btn-sm no-print" onclick="App.pagarCuota()">${ic('pagar')}Registrar pago</button>` : ''}</div>
+        <div class="specs">
+          ${spec('Compañía', esc(v.seguro))}${spec('Cuota mensual', tieneNum(v.seguroMensual) ? money(v.seguroMensual) : '')}
+          ${spec('Próximo vencimiento', v.fechaVencimientoCuota ? `${fecha(v.fechaVencimientoCuota)} <span class="badge ${estado(cuotaD).c}">${textoDias(cuotaD)}</span>` : '')}
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-h"><h2>${ic('persona')}Titular</h2></div>
+        <div class="specs">${spec('Nombre', esc(v.propietario))}${spec('DNI / CUIT', esc(v.dni))}</div>
+      </div>
+    </div>
+    ${v.notasVeh ? `<div class="card"><div class="card-h"><h2>${ic('nota')}Notas</h2></div><div class="card-b">${esc(v.notasVeh)}</div></div>` : ''}
+  </div>`;
+}
+
+function vTramites(v) {
+  const todos = tramitesActuales(v);
+  const filtros = {
+    todos: () => true, vigente: t => t.est.c === 'ok', porVencer: t => t.est.c === 'warn', vencido: t => t.est.c === 'danger'
+  };
+  const lista = todos.filter(filtros[filtroTramites] || filtros.todos);
+  const hist = tramitesHistorial(v);
+  const anio = String(new Date().getFullYear());
+  const pagadoAnio = deVeh(data.tramites, v).filter(t => (t.fechaPago || fechaDeId(t.id)).startsWith(anio)).reduce((s, t) => s + num(t.importe), 0);
+  const cuenta = k => todos.filter(filtros[k]).length;
+  const chip = (k, txt) => `<button class="chip ${filtroTramites === k ? 'active' : ''}" onclick="App.filtro('${k}')">${txt} (${cuenta(k)})</button>`;
+
+  return `<div class="stack">
+    <div class="grid g-3">
+      <div class="card kpi ${cuenta('vencido') ? 'danger' : ''}"><div class="kpi-label">Vencidos</div><div class="kpi-value">${cuenta('vencido')}</div></div>
+      <div class="card kpi ${cuenta('porVencer') ? 'warn' : ''}"><div class="kpi-label">Por vencer (30 días)</div><div class="kpi-value">${cuenta('porVencer')}</div></div>
+      <div class="card kpi"><div class="kpi-label">Pagado en ${anio}</div><div class="kpi-value">${money(pagadoAnio)}</div></div>
+    </div>
+    <div class="card">
+      <div class="card-h" style="flex-wrap:wrap">
+        <div class="chips">${chip('todos', 'Todos')}${chip('vigente', 'Vigentes')}${chip('porVencer', 'Por vencer')}${chip('vencido', 'Vencidos')}</div>
+        <button class="btn btn-sm btn-ghost no-print" onclick="App.exportarCalendario()">${ic('calendario')}<span class="btn-label">Agregar al calendario</span></button>
+      </div>
+      ${lista.length ? `<ul class="list">${lista.map(t => `<li class="row">
+          <div class="row-icon ${t.est.c}">${ic('tramite')}</div>
+          <div class="row-main">
+            <div class="row-title">${esc(t.tipo)}</div>
+            <div class="row-sub">Vence el ${fecha(t.fecha)} · ${textoDias(t.d)}${t.notas ? ' · ' + esc(t.notas) : ''}</div>
+          </div>
+          <div class="row-end"><div class="row-amount">${money(t.importe)}</div><span class="badge ${t.est.c}">${t.est.t}</span></div>
+          <div class="row-actions no-print">
+            <button class="btn btn-sm" onclick="App.renovar(${t.id})" title="Cargar la renovación">${ic('renovar')}<span class="btn-label">Renovar</span></button>
+            <button class="btn btn-sm btn-icon btn-ghost" onclick="App.formTramite(${t.id})" title="Editar">${ic('editar')}</button>
+            <button class="btn btn-sm btn-icon btn-ghost" onclick="App.eliminar('tramites', ${t.id})" title="Eliminar">${ic('borrar')}</button>
+          </div>
+        </li>`).join('')}</ul>`
+        : todos.length ? vacioHTML('tramite', 'Nada en este filtro', 'Probá con otro filtro para ver el resto de tus trámites.')
+        : vacioHTML('tramite', 'Sin trámites cargados', 'Cargá el seguro, la RTO, la licencia y lo que quieras seguir. Te avisamos cuando se acerque cada vencimiento.', `<button class="btn btn-primary" onclick="App.formTramite()">${ic('mas')}Nuevo trámite</button>`)}
+    </div>
+    ${hist.length ? `<div class="card">
+      <div class="card-h"><h2>${ic('renovar')}Historial de renovaciones</h2><button class="btn btn-sm btn-ghost" onclick="App.toggleHistorial()">${verHistorial ? 'Ocultar' : 'Ver ' + hist.length}</button></div>
+      ${verHistorial ? `<ul class="list">${hist.map(t => `<li class="row">
+        <div class="row-icon">${ic('tramite')}</div>
+        <div class="row-main"><div class="row-title">${esc(t.tipo)}</div><div class="row-sub">Venció el ${fecha(t.fecha)}${t.notas ? ' · ' + esc(t.notas) : ''}</div></div>
+        <div class="row-end"><div class="row-amount">${money(t.importe)}</div></div>
+        <div class="row-actions no-print"><button class="btn btn-sm btn-icon btn-ghost" onclick="App.eliminar('tramites', ${t.id})" title="Eliminar">${ic('borrar')}</button></div>
+      </li>`).join('')}</ul>` : ''}
+    </div>` : ''}
+  </div>`;
+}
+
+function vService(v) {
+  const s = infoService(v);
+  const lista = deVeh(data.services, v).sort((a, b) => String(b.fecha).localeCompare(String(a.fecha)) || num(b.km) - num(a.km));
+  const total = lista.reduce((a, x) => a + num(x.costo), 0);
+  return `<div class="stack">
+    <div class="grid g-3">
+      <div class="card kpi"><div class="kpi-label">${ic('km')}Kilometraje actual</div><div class="kpi-value">${s.km ? fnum(s.km) + ' km' : '—'}</div><div class="kpi-sub"><a href="javascript:App.formKm()">Actualizar</a></div></div>
+      <div class="card kpi ${s.hay ? s.c : ''}"><div class="kpi-label">${ic('service')}Próximo service</div><div class="kpi-value">${s.prox ? fnum(s.prox) + ' km' : v.fechaProximoService ? fecha(v.fechaProximoService) : '—'}</div><div class="kpi-sub">${s.hay ? (s.faltan !== null ? (s.faltan > 0 ? `Faltan ${fnum(s.faltan)} km` : `Pasado por ${fnum(-s.faltan)} km`) : '') + (s.d !== null ? ` · ${textoDias(s.d).toLowerCase()}` : '') : 'Se define al registrar un service'}</div></div>
+      <div class="card kpi"><div class="kpi-label">${ic('gastos')}Invertido en mantenimiento</div><div class="kpi-value">${money(total)}</div><div class="kpi-sub">${lista.length} registro${lista.length === 1 ? '' : 's'}</div></div>
+    </div>
+    ${s.pct !== null && s.pct !== undefined ? `<div class="card card-b"><div style="display:flex;justify-content:space-between;margin-bottom:8px" class="small"><span class="muted">${s.ult ? fnum(num(s.ult.km)) + ' km' : 'Inicio'}</span><b>${fnum(s.pct, 0)}% del intervalo</b><span class="muted">${fnum(s.prox)} km</span></div><div class="progress ${s.c}"><div style="width:${s.pct.toFixed(0)}%"></div></div></div>` : ''}
+    <div class="card">
+      <div class="card-h"><h2>${ic('service')}Historial de mantenimiento</h2></div>
+      ${lista.length ? `<ul class="list">${lista.map(x => `<li class="row">
+        <div class="row-icon">${ic('service')}</div>
+        <div class="row-main"><div class="row-title">${esc(x.tipo || 'Service')}</div><div class="row-sub">${fecha(x.fecha)}${tieneNum(x.km) ? ' · ' + fnum(num(x.km)) + ' km' : ''}${x.taller ? ' · ' + esc(x.taller) : ''}${x.notas ? ' · ' + esc(x.notas) : ''}</div></div>
+        <div class="row-end"><div class="row-amount">${money(x.costo)}</div></div>
+        <div class="row-actions no-print">
+          <button class="btn btn-sm btn-icon btn-ghost" onclick="App.formService(${x.id})" title="Editar">${ic('editar')}</button>
+          <button class="btn btn-sm btn-icon btn-ghost" onclick="App.eliminar('services', ${x.id})" title="Eliminar">${ic('borrar')}</button>
+        </div>
+      </li>`).join('')}</ul>`
+      : vacioHTML('service', 'Sin services registrados', 'Anotá cada service, cambio de aceite o reparación. Así sabés cuándo toca el próximo y cuánto llevás gastado.', `<button class="btn btn-primary" onclick="App.formService()">${ic('mas')}Registrar service</button>`)}
+    </div>
+  </div>`;
+}
+
+function vCombustible(v) {
+  const cons = consumos(v);
+  const lista = deVeh(data.cargas, v).sort((a, b) => String(b.fecha).localeCompare(String(a.fecha)) || num(b.km) - num(a.km));
+  const mes = hoyISO().slice(0, 7);
+  const gastoMes = lista.filter(c => String(c.fecha).startsWith(mes)).reduce((s, c) => s + num(c.total), 0);
+  const conPrecio = lista.filter(c => num(c.litros) > 0 && num(c.total) > 0);
+  const precioProm = conPrecio.length ? conPrecio.reduce((s, c) => s + num(c.total), 0) / conPrecio.reduce((s, c) => s + num(c.litros), 0) : null;
+  const ultPrecio = conPrecio[0] ? num(conPrecio[0].total) / num(conPrecio[0].litros) : null;
+  return `<div class="stack">
+    <div class="grid g-4">
+      <div class="card kpi"><div class="kpi-label">Consumo promedio</div><div class="kpi-value">${cons.promedio ? fnum(cons.promedio, 1) + ' L' : '—'}</div><div class="kpi-sub">${cons.promedio ? 'cada 100 km · ' + fnum(100 / cons.promedio, 1) + ' km/L' : 'Necesita dos cargas con tanque lleno'}</div></div>
+      <div class="card kpi"><div class="kpi-label">Costo por km</div><div class="kpi-value">${cons.promedio && ultPrecio ? money(cons.promedio / 100 * ultPrecio) : '—'}</div><div class="kpi-sub">Con el último precio cargado</div></div>
+      <div class="card kpi"><div class="kpi-label">Precio promedio</div><div class="kpi-value">${precioProm ? money(precioProm) : '—'}</div><div class="kpi-sub">por litro</div></div>
+      <div class="card kpi"><div class="kpi-label">Gastado este mes</div><div class="kpi-value">${money(gastoMes)}</div><div class="kpi-sub">${MESES[new Date().getMonth()]} ${new Date().getFullYear()}</div></div>
+    </div>
+    <div class="callout no-print">${ic('info')}<div class="grow small">Para calcular el consumo, marcá <b>Tanque lleno</b> cada vez que llenes y anotá el kilometraje del tablero.</div></div>
+    <div class="card">
+      <div class="card-h"><h2>${ic('combustible')}Cargas de combustible</h2></div>
+      ${lista.length ? `<ul class="list">${lista.map(c => {
+        const k = cons.porCarga[c.id];
+        return `<li class="row">
+          <div class="row-icon">${ic('combustible')}</div>
+          <div class="row-main"><div class="row-title">${tieneNum(c.litros) ? fnum(num(c.litros), 2) + ' L' : 'Carga'}${c.lleno ? ' <span class="badge plain">Tanque lleno</span>' : ''}</div>
+            <div class="row-sub">${fecha(c.fecha)}${tieneNum(c.km) ? ' · ' + fnum(num(c.km)) + ' km' : ''}${c.estacion ? ' · ' + esc(c.estacion) : ''}${num(c.litros) && num(c.total) ? ' · ' + money(num(c.total) / num(c.litros)) + '/L' : ''}</div></div>
+          <div class="row-end"><div class="row-amount">${money(c.total)}</div>${k ? `<div class="small muted">${fnum(k.l100, 1)} L/100 km</div>` : ''}</div>
+          <div class="row-actions no-print">
+            <button class="btn btn-sm btn-icon btn-ghost" onclick="App.formCarga(${c.id})" title="Editar">${ic('editar')}</button>
+            <button class="btn btn-sm btn-icon btn-ghost" onclick="App.eliminar('cargas', ${c.id})" title="Eliminar">${ic('borrar')}</button>
+          </div>
+        </li>`; }).join('')}</ul>`
+      : vacioHTML('combustible', 'Sin cargas registradas', 'Anotá cada carga para conocer el consumo real y cuánto gastás por mes.', `<button class="btn btn-primary" onclick="App.formCarga()">${ic('mas')}Nueva carga</button>`)}
+    </div>
+  </div>`;
+}
+
+function vGastos(v) {
+  const movs = movimientos(v);
+  const anios = [...new Set(movs.map(m => +m.fecha.slice(0, 4)).concat(new Date().getFullYear()))].sort((a, b) => b - a);
+  const delAnio = movs.filter(m => m.fecha.startsWith(String(anioGastos)));
+  const total = delAnio.reduce((s, m) => s + m.monto, 0);
+  const porMes = Array(12).fill(0); delAnio.forEach(m => { porMes[+m.fecha.slice(5, 7) - 1] += m.monto; });
+  const maxMes = Math.max(...porMes, 1);
+  const porCat = {}; delAnio.forEach(m => { porCat[m.cat] = (porCat[m.cat] || 0) + m.monto; });
+  const cats = Object.entries(porCat).sort((a, b) => b[1] - a[1]);
+  const mesesConGasto = porMes.filter(x => x > 0).length;
+  const otros = deVeh(data.gastos, v).sort((a, b) => String(b.fecha).localeCompare(String(a.fecha)));
+  return `<div class="stack">
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap">
+      <div class="chips">${anios.map(a => `<button class="chip ${a === anioGastos ? 'active' : ''}" onclick="App.anio(${a})">${a}</button>`).join('')}</div>
+    </div>
+    <div class="grid g-3">
+      <div class="card kpi"><div class="kpi-label">Total ${anioGastos}</div><div class="kpi-value">${money(total)}</div></div>
+      <div class="card kpi"><div class="kpi-label">Promedio mensual</div><div class="kpi-value">${mesesConGasto ? money(total / mesesConGasto) : '—'}</div><div class="kpi-sub">Sobre ${mesesConGasto} mes${mesesConGasto === 1 ? '' : 'es'} con gastos</div></div>
+      <div class="card kpi"><div class="kpi-label">Rubro principal</div><div class="kpi-value" style="font-size:20px">${cats[0] ? esc(cats[0][0]) : '—'}</div><div class="kpi-sub">${cats[0] ? money(cats[0][1]) : ''}</div></div>
+    </div>
+    <div class="grid g-2">
+      <div class="card">
+        <div class="card-h"><h2>${ic('gastos')}Gastos por mes</h2></div>
+        <div class="card-b"><div class="bars">${porMes.map((x, i) => `<div class="bar-col" title="${MESES[i]}: ${money(x)}"><div class="bar ${x ? '' : 'zero'}" style="height:${x ? Math.max(3, x / maxMes * 100) : 2}%"></div><div class="bar-label">${MESES[i][0]}</div></div>`).join('')}</div></div>
+      </div>
+      <div class="card">
+        <div class="card-h"><h2>${ic('gastos')}Por rubro</h2></div>
+        <div class="card-b">${cats.length ? cats.map(([c, m]) => `<div class="hbar"><div class="hbar-name">${esc(c)}</div><div class="hbar-track"><div style="width:${(m / cats[0][1] * 100).toFixed(0)}%"></div></div><div class="hbar-val">${money(m)}</div></div>`).join('')
+          : '<div class="muted">Sin gastos en este año. Se suman solos los trámites, services y cargas que registres.</div>'}</div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-h"><h2>${ic('pagar')}Otros gastos</h2><span class="small muted">Lavado, cochera, peajes, multas…</span></div>
+      ${otros.length ? `<ul class="list">${otros.map(g => `<li class="row">
+        <div class="row-icon">${ic('pagar')}</div>
+        <div class="row-main"><div class="row-title">${esc(g.categoria || 'Otro')}</div><div class="row-sub">${fecha(g.fecha)}${g.notas ? ' · ' + esc(g.notas) : ''}</div></div>
+        <div class="row-end"><div class="row-amount">${money(g.monto)}</div></div>
+        <div class="row-actions no-print">
+          <button class="btn btn-sm btn-icon btn-ghost" onclick="App.formGasto(${g.id})" title="Editar">${ic('editar')}</button>
+          <button class="btn btn-sm btn-icon btn-ghost" onclick="App.eliminar('gastos', ${g.id})" title="Eliminar">${ic('borrar')}</button>
+        </div>
+      </li>`).join('')}</ul>`
+      : vacioHTML('pagar', 'Sin otros gastos', 'Los trámites, services y cargas de combustible ya se suman solos. Acá podés anotar el resto.', `<button class="btn btn-primary" onclick="App.formGasto()">${ic('mas')}Nuevo gasto</button>`)}
+    </div>
+  </div>`;
+}
+
+let eventoInstalar = null;
+function vAjustes() {
+  const tamKB = (() => { try { return Math.round((localStorage.getItem(KEY) || '').length / 1024); } catch (e) { return 0; } })();
+  return `<div class="stack" style="max-width:760px">
+    <div class="card">
+      <div class="card-h"><h2>${ic('tema')}Apariencia</h2></div>
+      <div class="card-b"><div class="chips">
+        ${[['auto', 'Automático'], ['claro', 'Claro'], ['oscuro', 'Oscuro']].map(([k, t]) => `<button class="chip ${prefs.tema === k ? 'active' : ''}" onclick="App.tema('${k}')">${t}</button>`).join('')}
+      </div></div>
+    </div>
+    <div class="card">
+      <div class="card-h"><h2>${ic('descargar')}Copia de seguridad</h2></div>
+      <div class="card-b stack">
+        <p class="muted">Tus datos se guardan solo en este navegador. Si borrás los datos del navegador o cambiás de teléfono, los perdés. Descargá una copia cada tanto y guardala en Drive o en tu correo.</p>
+        <div class="small muted">Última copia: ${prefs.ultimoBackup ? fecha(prefs.ultimoBackup) : 'nunca'} · Datos guardados: ${tamKB} KB</div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button class="btn btn-primary" onclick="App.exportar()">${ic('descargar')}Descargar copia</button>
+          <button class="btn" onclick="App.importar()">${ic('subir')}Restaurar copia</button>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-h"><h2>${ic('calendario')}Recordatorios en tu calendario</h2></div>
+      <div class="card-b stack">
+        <p class="muted">Descargá un archivo con todos los vencimientos de tus vehículos y abrilo en el teléfono para sumarlos a Google Calendar o al calendario del iPhone. Cada uno trae un aviso 7 días antes y otro el día anterior.</p>
+        <div><button class="btn" onclick="App.exportarCalendario(true)">${ic('calendario')}Descargar vencimientos</button></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-h"><h2>${ic('instalar')}Instalar como app</h2></div>
+      <div class="card-b stack">
+        <p class="muted">Podés instalar Mi Vehículo en la pantalla de inicio y usarla sin conexión.${eventoInstalar ? '' : ' En el teléfono, abrí el menú del navegador y elegí "Agregar a la pantalla principal".'}</p>
+        ${eventoInstalar ? `<div><button class="btn" onclick="App.instalar()">${ic('instalar')}Instalar</button></div>` : ''}
+      </div>
+    </div>
+  </div>`;
+}
+
+// ============================================================
+// FORMULARIOS (modal genérico)
+// ============================================================
+let alGuardar = null;
+function campoHTML(c) {
+  if (c.sec) return `<div class="form-sec">${esc(c.sec)}</div>`;
+  const id = 'f_' + c.id;
+  const val = c.value ?? '';
+  const full = c.full ? ' full' : '';
+  const req = c.required ? ' required' : '';
+  const label = `<label for="${id}">${esc(c.label)}${c.required ? ' *' : ''}</label>`;
+  const hint = c.hint ? `<div class="hint">${esc(c.hint)}</div>` : '';
+  if (c.type === 'check') return `<div class="field check${full}"><input type="checkbox" id="${id}" ${val ? 'checked' : ''}><label for="${id}">${esc(c.label)}</label></div>`;
+  if (c.type === 'select') return `<div class="field${full}">${label}<select id="${id}"${req}>${c.options.map(o => `<option value="${esc(o)}" ${String(o) === String(val) ? 'selected' : ''}>${esc(o || '— Seleccionar —')}</option>`).join('')}</select>${hint}</div>`;
+  if (c.type === 'textarea') return `<div class="field${full}">${label}<textarea id="${id}" placeholder="${esc(c.placeholder || '')}">${esc(val)}</textarea>${hint}</div>`;
+  if (c.type === 'foto') return `<div class="field full">${label}
+    <div class="foto-box">
+      <img id="fotoPreview" ${val ? `src="${esc(val)}"` : 'hidden'} alt="Vista previa">
+      <label class="btn">${ic('foto')}Elegir foto<input type="file" accept="image/*" hidden onchange="App.cargarFoto(event)"></label>
+      <button type="button" class="btn btn-ghost" id="btnQuitarFoto" ${val ? '' : 'hidden'} onclick="App.quitarFoto()">Quitar</button>
+    </div>
+    <input type="hidden" id="${id}" value="${esc(val)}">
+    <div class="hint">La foto se achica automáticamente para no ocupar espacio.</div></div>`;
+  const list = c.list ? ` list="${id}_l"` : '';
+  const dl = c.list ? `<datalist id="${id}_l">${c.list.map(o => `<option value="${esc(o)}">`).join('')}</datalist>` : '';
+  return `<div class="field${full}">${label}<input id="${id}" type="${c.type || 'text'}" value="${esc(val)}" placeholder="${esc(c.placeholder || '')}"${c.step ? ` step="${c.step}"` : ''}${c.min !== undefined ? ` min="${c.min}"` : ''}${c.inputmode ? ` inputmode="${c.inputmode}"` : ''}${c.maxlength ? ` maxlength="${c.maxlength}"` : ''}${list}${req} autocomplete="off">${dl}${hint}</div>`;
+}
+function abrirForm(titulo, campos, onSubmit, textoBoton) {
+  $('#modalTitle').textContent = titulo;
+  $('#modalBody').innerHTML = `<div class="form-grid">${campos.map(campoHTML).join('')}</div>`;
+  $('#modalSubmit').textContent = textoBoton || 'Guardar';
+  alGuardar = () => {
+    const vals = {};
+    for (const c of campos) {
+      if (!c.id) continue;
+      const el = document.getElementById('f_' + c.id);
+      vals[c.id] = c.type === 'check' ? el.checked : (el.value || '').trim();
+      if (c.required && !vals[c.id]) { el.focus(); toast(`Completá "${c.label}"`, 'error'); return false; }
+    }
+    return onSubmit(vals) !== false;
+  };
+  const dlg = $('#modal');
+  if (typeof dlg.showModal === 'function') dlg.showModal(); else dlg.setAttribute('open', '');
+  const primero = $('#modalBody input:not([type=hidden]):not([type=checkbox]), #modalBody select');
+  if (primero && window.matchMedia('(min-width: 900px)').matches) primero.focus();
+  if (campos.some(c => c.id === 'marca')) {
+    $('#f_marca').addEventListener('input', actualizarModelos);
+    actualizarModelos();
+  }
+}
+function cerrarForm() { const d = $('#modal'); if (d.open) { if (d.close) d.close(); else d.removeAttribute('open'); } alGuardar = null; }
 function actualizarModelos() {
-  const marcaInput = document.getElementById('marca').value.trim();
-  const marcaKey = Object.keys(MARCAS).find(k => k.toLowerCase() === marcaInput.toLowerCase());
-  llenarDatalist('listaModelos', marcaKey ? MARCAS[marcaKey] : []);
+  const m = ($('#f_marca') || {}).value || '';
+  const key = Object.keys(MARCAS).find(k => k.toLowerCase() === m.trim().toLowerCase());
+  const dl = $('#f_modelo_l'); if (dl) dl.innerHTML = (key ? MARCAS[key] : []).map(o => `<option value="${esc(o)}">`).join('');
 }
-document.getElementById('marca').addEventListener('input', actualizarModelos);
 
-// ============================================================
-// FOTO
-// ============================================================
+const CAMPOS_VEH = ['placa', 'marca', 'modelo', 'anio', 'color', 'radicacion', 'combustible', 'caja', 'chasis', 'motor', 'propietario', 'dni', 'valuacion', 'seguro', 'foto', 'notasVeh', 'kmActual', 'kmProximoService', 'fechaProximoService', 'seguroMensual', 'fechaVencimientoCuota'];
+function formVehiculo(id) {
+  const v = id ? data.vehiculos.find(x => x.id === id) : null;
+  const val = k => v ? (v[k] ?? '') : '';
+  const anios = ['']; for (let y = new Date().getFullYear() + 1; y >= 1960; y--) anios.push(String(y));
+  abrirForm(v ? 'Editar vehículo' : 'Registrar vehículo', [
+    { sec: 'Identificación' },
+    { id: 'placa', label: 'Dominio', required: true, value: val('placa'), placeholder: 'AB123CD', maxlength: 10 },
+    { id: 'marca', label: 'Marca', required: true, value: val('marca'), list: Object.keys(MARCAS), placeholder: 'Toyota' },
+    { id: 'modelo', label: 'Modelo', value: val('modelo'), list: [], placeholder: 'Etios' },
+    { id: 'anio', label: 'Año', type: 'select', options: anios, value: val('anio') },
+    { id: 'color', label: 'Color', value: val('color'), list: COLORES },
+    { id: 'radicacion', label: 'Radicación', value: val('radicacion'), list: RADICACIONES, placeholder: 'Salta' },
+    { id: 'combustible', label: 'Combustible', value: val('combustible'), list: COMBUSTIBLES },
+    { id: 'caja', label: 'Caja', value: val('caja'), list: CAJAS },
+    { id: 'chasis', label: 'N° de chasis', value: val('chasis') },
+    { id: 'motor', label: 'N° de motor', value: val('motor') },
+    { id: 'valuacion', label: 'Valuación fiscal ($)', type: 'number', inputmode: 'decimal', value: val('valuacion') },
+    { id: 'foto', label: 'Foto del vehículo', type: 'foto', value: val('foto') },
+    { sec: 'Mantenimiento' },
+    { id: 'kmActual', label: 'Kilometraje actual', type: 'number', inputmode: 'numeric', value: val('kmActual') },
+    { id: 'kmProximoService', label: 'Próximo service (km)', type: 'number', inputmode: 'numeric', value: val('kmProximoService') },
+    { id: 'fechaProximoService', label: 'Próximo service (fecha)', type: 'date', value: val('fechaProximoService') },
+    { sec: 'Seguro' },
+    { id: 'seguro', label: 'Compañía', value: val('seguro'), list: SEGUROS },
+    { id: 'seguroMensual', label: 'Cuota mensual ($)', type: 'number', inputmode: 'decimal', value: val('seguroMensual') },
+    { id: 'fechaVencimientoCuota', label: 'Vencimiento de la cuota', type: 'date', value: val('fechaVencimientoCuota') },
+    { sec: 'Titular' },
+    { id: 'propietario', label: 'Nombre', value: val('propietario') },
+    { id: 'dni', label: 'DNI / CUIT', value: val('dni') },
+    { id: 'notasVeh', label: 'Notas', type: 'textarea', full: true, value: val('notasVeh'), placeholder: 'Ej: tiene GNC, cubiertas nuevas' }
+  ], vals => {
+    vals.placa = vals.placa.toUpperCase().replace(/\s+/g, '');
+    const repetido = data.vehiculos.find(x => x.placa.toUpperCase() === vals.placa && (!v || x.id !== v.id));
+    if (repetido) { toast('Ya tenés un vehículo con ese dominio', 'error'); return false; }
+    const nuevo = {}; CAMPOS_VEH.forEach(k => { nuevo[k] = vals[k] ?? ''; });
+    if (v) Object.assign(v, nuevo);
+    else { const n = { id: uid(), ...nuevo }; data.vehiculos.push(n); prefs.vehActual = n.id; guardarPrefs(); }
+    if (!guardar()) return false;
+    toast(v ? 'Vehículo actualizado' : 'Vehículo registrado');
+    if (!v) location.hash = '#/inicio';
+  }, v ? 'Guardar cambios' : 'Registrar');
+}
+
 function cargarFoto(e) {
-  const file = e.target.files[0];
-  if (!file) return;
+  const file = e.target.files[0]; if (!file) return;
   const reader = new FileReader();
   reader.onload = ev => {
     const img = new Image();
     img.onload = () => {
-      const maxW = 800;
-      const canvas = document.createElement('canvas');
-      let w = img.width, h = img.height;
+      const maxW = 720; let w = img.width, h = img.height;
       if (w > maxW) { h = Math.round(h * maxW / w); w = maxW; }
-      canvas.width = w; canvas.height = h;
-      const ctx = canvas.getContext('2d');
-      ctx.drawImage(img, 0, 0, w, h);
-      const dataUrl = canvas.toDataURL('image/jpeg', 0.82);
-      document.getElementById('foto').value = dataUrl;
-      mostrarPreview(dataUrl);
-      toast('✅ Foto cargada. Guardá el vehículo');
+      const canvas = document.createElement('canvas'); canvas.width = w; canvas.height = h;
+      canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+      const url = canvas.toDataURL('image/jpeg', 0.78);
+      $('#f_foto').value = url;
+      const p = $('#fotoPreview'); p.src = url; p.hidden = false; $('#btnQuitarFoto').hidden = false;
     };
+    img.onerror = () => toast('No se pudo leer esa imagen', 'error');
     img.src = ev.target.result;
   };
   reader.readAsDataURL(file);
 }
+function quitarFoto() { $('#f_foto').value = ''; $('#fotoPreview').hidden = true; $('#btnQuitarFoto').hidden = true; }
 
-function mostrarPreview(src) {
-  const img = document.getElementById('fotoPreview');
-  const btn = document.getElementById('btnQuitarFoto');
-  if (src) {
-    img.src = src;
-    img.style.display = 'block';
-    btn.style.display = 'inline-flex';
-  } else {
-    img.removeAttribute('src');
-    img.style.display = 'none';
-    btn.style.display = 'none';
-  }
+function tiposUsados() {
+  return [...new Set(TIPOS_TRAMITE.concat(data.tramites.map(t => t.tipo).filter(Boolean)))];
+}
+function formTramite(id, base) {
+  const v = veh(); if (!v) return;
+  const t = id ? data.tramites.find(x => x.id === id) : null;
+  const src = t || base || {};
+  abrirForm(t ? 'Editar trámite' : base ? 'Renovar trámite' : 'Nuevo trámite', [
+    { id: 'tipo', label: 'Trámite', required: true, value: src.tipo || '', list: tiposUsados(), full: true, placeholder: 'Ej: RTO, seguro, licencia' },
+    { id: 'fecha', label: 'Fecha de vencimiento', type: 'date', required: true, value: src.fecha || '' },
+    { id: 'importe', label: 'Importe ($)', type: 'number', inputmode: 'decimal', value: src.importe || '' },
+    { id: 'fechaPago', label: 'Fecha de pago', type: 'date', value: t ? (t.fechaPago || '') : hoyISO(), hint: 'Se usa para el resumen de gastos.' },
+    { id: 'notas', label: 'Notas', value: t ? (t.notas || '') : '', placeholder: 'Ej: pagado en Banco Nación, comprobante 1234' }
+  ], vals => {
+    const reg = { tipo: vals.tipo.toUpperCase(), fecha: vals.fecha, importe: vals.importe, fechaPago: vals.fechaPago, notas: vals.notas };
+    if (t) Object.assign(t, reg);
+    else {
+      // Al cargar uno nuevo, los anteriores del mismo tipo pasan al historial.
+      data.tramites.forEach(x => { if (x.vehiculoId === v.id && !x.renovado && x.tipo === reg.tipo && x.fecha <= reg.fecha) x.renovado = true; });
+      data.tramites.push({ id: uid(), vehiculoId: v.id, ...reg });
+    }
+    if (!guardar()) return false;
+    toast(t ? 'Trámite actualizado' : base ? 'Renovación registrada' : 'Trámite registrado');
+  }, base ? 'Registrar renovación' : 'Guardar');
+}
+function renovar(id) {
+  const t = data.tramites.find(x => x.id === id); if (!t) return;
+  formTramite(null, { tipo: t.tipo, fecha: sumarMeses(t.fecha, 12), importe: t.importe });
 }
 
-function quitarFoto() {
-  document.getElementById('foto').value = '';
-  document.getElementById('fotoFile').value = '';
-  mostrarPreview('');
-  toast('🗑️ Foto quitada');
-}
-
-// ============================================================
-// DATOS
-// ============================================================
-let data = JSON.parse(localStorage.getItem('misVehiculos') || '{"vehiculos":[],"tramites":[]}');
-let editandoId = null;
-let filtroTramites = 'todos';
-
-function guardar() { localStorage.setItem('misVehiculos', JSON.stringify(data)); }
-
-function toast(msg) {
-  const t = document.getElementById('toast');
-  t.textContent = msg;
-  t.classList.add('show');
-  clearTimeout(window._tt);
-  window._tt = setTimeout(() => t.classList.remove('show'), 2200);
-}
-
-function toggleCard(id) { document.getElementById(id).classList.toggle('collapsed'); }
-
-// ============================================================
-// VEHÍCULOS
-// ============================================================
-function guardarVehiculo() {
-  const placa = document.getElementById('placa').value.trim().toUpperCase();
-  const marca = document.getElementById('marca').value.trim();
-  if (!placa || !marca) return toast('⚠️ Dominio y marca son obligatorios');
-
-  const vehiculo = {
-    placa, marca,
-    modelo: document.getElementById('modelo').value.trim(),
-    anio: document.getElementById('anio').value,
-    color: document.getElementById('color').value.trim(),
-    radicacion: document.getElementById('radicacion').value.trim(),
-    combustible: document.getElementById('combustible').value.trim(),
-    caja: document.getElementById('caja').value.trim(),
-    chasis: document.getElementById('chasis').value.trim(),
-    motor: document.getElementById('motor').value.trim(),
-    propietario: document.getElementById('propietario').value.trim(),
-    dni: document.getElementById('dni').value.trim(),
-    valuacion: document.getElementById('valuacion').value.trim(),
-    seguro: document.getElementById('seguro').value.trim(),
-    foto: document.getElementById('foto').value.trim(),
-    notasVeh: document.getElementById('notasVeh').value.trim(),
-    kmActual: document.getElementById('kmActual').value.trim(),
-    kmProximoService: document.getElementById('kmProximoService').value.trim(),
-    fechaProximoService: document.getElementById('fechaProximoService').value,
-    seguroMensual: document.getElementById('seguroMensual').value.trim(),
-    fechaVencimientoCuota: document.getElementById('fechaVencimientoCuota').value
-  };
-
-  if (editandoId) {
-    const idx = data.vehiculos.findIndex(v => v.id === editandoId);
-    data.vehiculos[idx] = { ...data.vehiculos[idx], ...vehiculo };
-    toast('✅ Vehículo actualizado');
-    cancelarEdicion();
-  } else {
-    if (data.vehiculos.find(v => v.placa === placa)) return toast('⚠️ Ya existe un vehículo con ese dominio');
-    data.vehiculos.push({ id: Date.now(), ...vehiculo });
-    toast('✅ Vehículo registrado');
-  }
-
-  guardar();
-  limpiarFormVeh();
-  refrescarSelect();
-  render();
-}
-
-function limpiarFormVeh() {
-  ['placa','marca','modelo','color','radicacion','combustible','caja','chasis','motor','propietario','dni','valuacion','seguro','foto','notasVeh','kmActual','kmProximoService','fechaProximoService','seguroMensual','fechaVencimientoCuota']
-    .forEach(id => document.getElementById(id).value = '');
-  document.getElementById('anio').value = '';
-  document.getElementById('fotoFile').value = '';
-  mostrarPreview('');
-  actualizarModelos();
-}
-
-function editarVehiculo(id) {
-  const v = data.vehiculos.find(x => x.id === id);
-  if (!v) return;
-  editandoId = id;
-  const campos = ['placa','marca','modelo','color','radicacion','combustible','caja','chasis','motor','propietario','dni','valuacion','seguro','foto','notasVeh','kmActual','kmProximoService','fechaProximoService','seguroMensual','fechaVencimientoCuota'];
-  document.getElementById('marca').value = v.marca || '';
-  actualizarModelos();
-  campos.forEach(c => document.getElementById(c).value = v[c] || '');
-  document.getElementById('anio').value = v.anio || '';
-  mostrarPreview(v.foto || '');
-  document.getElementById('tituloVehiculo').textContent = 'Editar Vehículo';
-  document.getElementById('btnGuardarVeh').textContent = '💾 Actualizar Vehículo';
-  document.getElementById('btnCancelar').style.display = 'inline-flex';
-  document.getElementById('cardVehiculo').classList.remove('collapsed');
-  document.getElementById('cardVehiculo').scrollIntoView({ behavior: 'smooth', block: 'center' });
-}
-
-function cancelarEdicion() {
-  editandoId = null;
-  limpiarFormVeh();
-  document.getElementById('tituloVehiculo').textContent = 'Registrar mi Vehículo';
-  document.getElementById('btnGuardarVeh').textContent = '💾 Guardar Vehículo';
-  document.getElementById('btnCancelar').style.display = 'none';
-}
-
-function eliminarVehiculo(id) {
-  if (!confirm('¿Eliminar este vehículo y TODOS sus trámites?')) return;
-  data.vehiculos = data.vehiculos.filter(v => v.id !== id);
-  data.tramites = data.tramites.filter(t => t.vehiculoId !== id);
-  guardar();
-  refrescarSelect();
-  document.getElementById('buscarDominio').value = '';
-  render();
-  toast('🗑️ Vehículo eliminado');
-}
-
-// ============================================================
-// TRÁMITES
-// ============================================================
-function agregarTramite() {
-  const vehiculoId = +document.getElementById('vehiculoSel').value;
-  const tipo = document.getElementById('tipoDoc').value;
-  const fecha = document.getElementById('fechaVenc').value;
-  const importe = document.getElementById('importe').value;
-  const notas = document.getElementById('notas').value.trim();
-
-  if (!vehiculoId) return toast('⚠️ Selecciona un vehículo');
-  if (!tipo) return toast('⚠️ Selecciona un tipo de trámite');
-  if (!fecha) return toast('⚠️ Ingresa la fecha de vencimiento');
-
-  data.tramites.push({ id: Date.now(), vehiculoId, tipo, fecha, importe, notas });
-  guardar();
-  document.getElementById('fechaVenc').value = '';
-  document.getElementById('importe').value = '';
-  document.getElementById('notas').value = '';
-  refrescarTiposTramite();
-  render();
-  toast('✅ Trámite registrado');
-}
-
-function eliminarTramite(id) {
-  if (!confirm('¿Eliminar este trámite?')) return;
-  data.tramites = data.tramites.filter(t => t.id !== id);
-  guardar();
-  refrescarTiposTramite();
-  render();
-  toast('🗑️ Trámite eliminado');
-}
-
-function refrescarSelect() {
-  const sel = document.getElementById('vehiculoSel');
-  if (!data.vehiculos.length) {
-    sel.innerHTML = '<option value="">-- Primero registra un vehículo --</option>';
-    document.getElementById('tipoDoc').innerHTML = '<option value="">-- Sin vehículos --</option>';
-    return;
-  }
-  sel.innerHTML = '<option value="">-- Selecciona vehículo --</option>' +
-    data.vehiculos.map(v => `<option value="${v.id}">${v.placa} · ${v.marca} ${v.modelo}</option>`).join('');
-  refrescarTiposTramite();
-}
-
-function refrescarTiposTramite() {
-  const vehId = +document.getElementById('vehiculoSel').value;
-  const sel = document.getElementById('tipoDoc');
-
-  if (!vehId) {
-    sel.innerHTML = '<option value="">-- Selecciona vehículo primero --</option>';
-    return;
-  }
-
-  const yaRegistrados = data.tramites
-    .filter(t => t.vehiculoId === vehId)
-    .map(t => t.tipo);
-
-  const disponibles = TIPOS_TRAMITE.filter(t => !yaRegistrados.includes(t));
-
-  if (!disponibles.length) {
-    sel.innerHTML = '<option value="">-- Todos los trámites ya están registrados --</option>';
-    return;
-  }
-
-  sel.innerHTML = '<option value="">-- Selecciona tipo --</option>' +
-    disponibles.map(t => `<option value="${t}">${t}</option>`).join('');
-}
-
-// ============================================================
-// CÁLCULOS
-// ============================================================
-function diasRestantes(fecha) {
-  const hoy = new Date(); hoy.setHours(0,0,0,0);
-  const venc = new Date(fecha + 'T00:00:00');
-  return Math.ceil((venc - hoy) / 86400000);
-}
-
-function estado(d) {
-  if (d < 0) return { clase: 'danger', texto: 'Vencido' };
-  if (d <= 30) return { clase: 'warn', texto: 'Por vencer' };
-  return { clase: 'ok', texto: 'Vigente' };
-}
-
-function formatoMoneda(n) {
-  if (!n && n !== 0) return '—';
-  return '$ ' + Number(n).toLocaleString('es-AR', { minimumFractionDigits: 0, maximumFractionDigits: 0 });
-}
-
-function formatoNumero(n) {
-  if (n === '' || n === null || n === undefined) return '';
-  return Number(n).toLocaleString('es-AR');
-}
-
-function setFiltro(f) { filtroTramites = f; render(); }
-
-// ============================================================
-// BUSCADOR / FICHA
-// ============================================================
-function buscarVehiculo() {
-  const q = document.getElementById('buscarDominio').value.trim().toUpperCase();
-  const cont = document.getElementById('fichaContainer');
-
-  if (!q) { cont.innerHTML = ''; return; }
-
-  const v = data.vehiculos.find(x => x.placa.toUpperCase() === q)
-          || data.vehiculos.find(x => x.placa.toUpperCase().includes(q));
-
-  if (!v) {
-    cont.innerHTML = `<div class="ficha"><div class="empty">
-      <span class="empty-emoji">🔎</span>
-      <div class="empty-title">No se encontró "${q}"</div>
-      <div class="empty-sub">Verifica el dominio o regístralo abajo en "Registrar mi Vehículo"</div>
-    </div></div>`;
-    return;
-  }
-
-  const todosTramites = data.tramites
-    .filter(t => t.vehiculoId === v.id)
-    .map(t => ({ ...t, dias: diasRestantes(t.fecha), est: estado(diasRestantes(t.fecha)) }))
-    .sort((a, b) => a.dias - b.dias);
-
-  const tramites = todosTramites.filter(t => {
-    if (filtroTramites === 'todos') return true;
-    if (filtroTramites === 'vigente') return t.dias > 30;
-    if (filtroTramites === 'porVencer') return t.dias >= 0 && t.dias <= 30;
-    if (filtroTramites === 'vencido') return t.dias < 0;
-    return true;
+function formService(id) {
+  const v = veh(); if (!v) return;
+  const s = id ? data.services.find(x => x.id === id) : null;
+  const km = s ? s.km : (kmDe(v) || '');
+  const campos = [
+    { id: 'tipo', label: 'Trabajo realizado', required: true, value: s ? s.tipo : 'Service completo', list: TIPOS_SERVICE, full: true },
+    { id: 'fecha', label: 'Fecha', type: 'date', required: true, value: s ? s.fecha : hoyISO() },
+    { id: 'km', label: 'Kilometraje', type: 'number', inputmode: 'numeric', value: km },
+    { id: 'taller', label: 'Taller / mecánico', value: s ? s.taller : '' },
+    { id: 'costo', label: 'Costo ($)', type: 'number', inputmode: 'decimal', value: s ? s.costo : '' },
+    { id: 'notas', label: 'Detalle', type: 'textarea', full: true, value: s ? s.notas : '', placeholder: 'Ej: aceite 10W40, filtro de aceite y aire' }
+  ];
+  if (!s) campos.push(
+    { sec: 'Próximo service' },
+    { id: 'proxKm', label: 'Próximo service (km)', type: 'number', inputmode: 'numeric', value: tieneNum(km) ? num(km) + INTERVALO_SERVICE_KM : '', hint: `Sugerido: cada ${fnum(INTERVALO_SERVICE_KM)} km` },
+    { id: 'proxFecha', label: 'Próximo service (fecha)', type: 'date', value: sumarMeses(hoyISO(), 12) }
+  );
+  abrirForm(s ? 'Editar service' : 'Registrar service', campos, vals => {
+    const reg = { tipo: vals.tipo, fecha: vals.fecha, km: vals.km, taller: vals.taller, costo: vals.costo, notas: vals.notas };
+    if (s) Object.assign(s, reg);
+    else {
+      data.services.push({ id: uid(), vehiculoId: v.id, ...reg });
+      if (vals.proxKm) v.kmProximoService = vals.proxKm;
+      if (vals.proxFecha) v.fechaProximoService = vals.proxFecha;
+    }
+    if (tieneNum(vals.km) && num(vals.km) > num(v.kmActual)) v.kmActual = vals.km;
+    if (!guardar()) return false;
+    toast(s ? 'Service actualizado' : 'Service registrado');
   });
-
-  const totalImportes = todosTramites.reduce((s, t) => s + (Number(t.importe) || 0), 0);
-
-  let serviceInfo = null;
-  if (v.kmProximoService) {
-    const kmFaltan = Number(v.kmProximoService) - Number(v.kmActual || 0);
-    const dias = v.fechaProximoService ? diasRestantes(v.fechaProximoService) : null;
-    let clase = 'ok';
-    if (kmFaltan <= 0 || (dias !== null && dias < 0)) clase = 'danger';
-    else if (kmFaltan <= 1000 || (dias !== null && dias <= 30)) clase = 'warn';
-    serviceInfo = { kmFaltan, dias, clase };
+  if (!s) {
+    // Si cambiás el kilometraje, el próximo service se recalcula solo (salvo que lo hayas editado a mano).
+    const kmEl = $('#f_km'), proxEl = $('#f_proxKm'); let tocado = false;
+    proxEl.addEventListener('input', () => { tocado = true; });
+    kmEl.addEventListener('input', () => { if (!tocado && tieneNum(kmEl.value)) proxEl.value = num(kmEl.value) + INTERVALO_SERVICE_KM; });
   }
-
-  let cuotaInfo = null;
-  if (v.fechaVencimientoCuota) {
-    const dias = diasRestantes(v.fechaVencimientoCuota);
-    const est = estado(dias);
-    cuotaInfo = { dias, est };
-  }
-
-  const candidatos = [];
-  todosTramites.forEach(t => candidatos.push({ tipo: t.tipo, fecha: t.fecha, dias: t.dias, emoji: '📄' }));
-  if (v.fechaProximoService) {
-    candidatos.push({ tipo: 'Service', fecha: v.fechaProximoService, dias: diasRestantes(v.fechaProximoService), emoji: '🛣️' });
-  }
-  if (v.fechaVencimientoCuota) {
-    candidatos.push({ tipo: 'Cuota de seguro', fecha: v.fechaVencimientoCuota, dias: diasRestantes(v.fechaVencimientoCuota), emoji: '💰' });
-  }
-  const proximo = candidatos.length ? candidatos.sort((a, b) => a.dias - b.dias)[0] : null;
-
-  let bannerHTML = '';
-  if (proximo) {
-    const est = estado(proximo.dias);
-    const textoDias = proximo.dias < 0 ? 'VENCIDO' :
-                      proximo.dias === 0 ? 'HOY' :
-                      proximo.dias === 1 ? '1 día' :
-                      proximo.dias + ' días';
-    bannerHTML = `
-      <div class="countdown ${est.clase}">
-        <div class="countdown-left">
-          <div>
-            <div class="countdown-label">${proximo.dias < 0 ? 'Venció hace' : 'Faltan'}</div>
-            <div class="countdown-num">${proximo.dias < 0 ? Math.abs(proximo.dias) : proximo.dias}</div>
-            <div class="countdown-label">${proximo.dias === 1 || proximo.dias === -1 ? 'día' : 'días'}</div>
-          </div>
-          <div>
-            <div class="countdown-label">Próximo vencimiento</div>
-            <div class="countdown-tipo">${proximo.emoji} ${proximo.tipo}</div>
-            <div class="countdown-fecha">${proximo.fecha} · ${textoDias}</div>
-          </div>
-        </div>
-        ${totalImportes ? `
-        <div class="countdown-right">
-          <div class="countdown-total-label">Total en trámites</div>
-          <div class="countdown-total">${formatoMoneda(totalImportes)}</div>
-        </div>` : ''}
-      </div>
-    `;
-  }
-
-  let serviceHTML = '';
-  if (v.kmActual || v.kmProximoService || v.fechaProximoService) {
-    serviceHTML = `
-      <div class="ficha-section-title">🛣️ Mantenimiento</div>
-      <div class="ficha-grid">
-        ${dato('Kilometraje actual', v.kmActual ? formatoNumero(v.kmActual) + ' km' : '')}
-        ${dato('Próximo service (km)', v.kmProximoService ? formatoNumero(v.kmProximoService) + ' km' : '')}
-        ${dato('Próximo service (fecha)', v.fechaProximoService)}
-        ${serviceInfo ? `
-          <div class="dato alert-${serviceInfo.clase}">
-            <div class="dato-label">Estado del service</div>
-            <div class="dato-value">
-              ${serviceInfo.kmFaltan <= 0
-                ? '⚠️ Service vencido por km'
-                : `Faltan ${formatoNumero(serviceInfo.kmFaltan)} km`}
-              ${serviceInfo.dias !== null ? ` · ${serviceInfo.dias} días` : ''}
-            </div>
-          </div>` : ''}
-      </div>
-    `;
-  }
-
-  let seguroHTML = '';
-  if (v.seguro || v.seguroMensual || v.fechaVencimientoCuota) {
-    seguroHTML = `
-      <div class="ficha-section-title">💰 Seguro</div>
-      <div class="ficha-grid">
-        ${dato('Compañía', v.seguro)}
-        ${dato('Cuota mensual', v.seguroMensual ? formatoMoneda(v.seguroMensual) : '')}
-        ${dato('Próximo vencimiento cuota', v.fechaVencimientoCuota)}
-        ${cuotaInfo ? `
-          <div class="dato alert-${cuotaInfo.est.clase}">
-            <div class="dato-label">Estado de la cuota</div>
-            <div class="dato-value">
-              ${cuotaInfo.dias < 0
-                ? `⚠️ Vencida hace ${Math.abs(cuotaInfo.dias)} días`
-                : cuotaInfo.dias === 0
-                  ? '⚠️ Vence HOY'
-                  : `Faltan ${cuotaInfo.dias} días`}
-            </div>
-          </div>` : ''}
-      </div>
-    `;
-  }
-
-  const logoURL = getLogoURL(v.marca);
-
-  cont.innerHTML = `
-    <div class="ficha">
-      <div class="ficha-header">
-        <div class="ficha-header-content">
-          ${logoURL ? `<img class="marca-logo-grande" src="${logoURL}" alt="${v.marca}" onerror="this.style.display='none'">` : ''}
-          ${v.foto ? `<img class="ficha-foto" src="${v.foto}" alt="${v.marca} ${v.modelo}" onerror="this.style.display='none'">` : ''}
-          <div>
-            <div class="ficha-placa">${v.placa}</div>
-            <div class="ficha-sub">${v.marca} ${v.modelo} ${v.anio ? '· ' + v.anio : ''} ${v.color ? '· ' + v.color : ''}</div>
-          </div>
-        </div>
-        <div class="ficha-actions">
-          <button class="btn-white" onclick="editarVehiculo(${v.id})">✏️ Editar</button>
-          <button class="btn-white btn-print" onclick="window.print()">🖨️ Imprimir</button>
-          <button class="btn-white" onclick="eliminarVehiculo(${v.id})">🗑️</button>
-        </div>
-      </div>
-
-      ${bannerHTML}
-
-      <div class="ficha-body">
-        <div class="ficha-section-title">📋 Datos del vehículo</div>
-        <div class="ficha-grid">
-          <div class="dato">
-            <div class="dato-label">Marca</div>
-            <div class="dato-value" style="display:flex;align-items:center;gap:10px">
-              ${logoURL ? `<img class="marca-logo" src="${logoURL}" alt="${v.marca}" onerror="this.style.display='none'">` : ''}
-              <span>${v.marca || '—'}</span>
-            </div>
-          </div>
-          ${dato('Modelo', v.modelo)}
-          ${dato('Año', v.anio)}
-          ${dato('Color', v.color)}
-          ${dato('⛽ Combustible', v.combustible)}
-          ${dato('⚙️ Caja', v.caja)}
-          ${dato('N° Chasis', v.chasis)}
-          ${dato('N° Motor', v.motor)}
-          ${dato('Radicación', v.radicacion)}
-          ${dato('Valuación fiscal', v.valuacion ? formatoMoneda(v.valuacion) : '')}
-        </div>
-
-        ${serviceHTML}
-        ${seguroHTML}
-
-        <div class="ficha-section-title">👤 Propietario</div>
-        <div class="ficha-grid">
-          ${dato('Nombre', v.propietario)}
-          ${dato('DNI / CUIT', v.dni)}
-        </div>
-
-        ${v.notasVeh ? `
-        <div class="ficha-section-title">📝 Notas</div>
-        <div class="notas-box">${v.notasVeh}</div>` : ''}
-
-        <div class="ficha-section-title" style="margin-top:24px">
-          📅 Trámites y vencimientos (${todosTramites.length})
-        </div>
-
-        <div class="filtros">
-          <button class="chip ${filtroTramites === 'todos' ? 'active' : ''}" onclick="setFiltro('todos')">Todos (${todosTramites.length})</button>
-          <button class="chip ${filtroTramites === 'vigente' ? 'active' : ''}" onclick="setFiltro('vigente')">Vigentes (${todosTramites.filter(t => t.dias > 30).length})</button>
-          <button class="chip ${filtroTramites === 'porVencer' ? 'active' : ''}" onclick="setFiltro('porVencer')">Por vencer (${todosTramites.filter(t => t.dias >= 0 && t.dias <= 30).length})</button>
-          <button class="chip ${filtroTramites === 'vencido' ? 'active' : ''}" onclick="setFiltro('vencido')">Vencidos (${todosTramites.filter(t => t.dias < 0).length})</button>
-        </div>
-
-        ${tramites.length ? tramites.map(t => `
-          <div class="tramite-row ${t.est.clase}">
-            <div class="tramite-info">
-              <div class="tramite-tipo">${t.tipo}</div>
-              <div class="tramite-fecha">Vence: ${t.fecha} ${t.notas ? '· ' + t.notas : ''}</div>
-            </div>
-            <div style="text-align:right">
-              <div class="tramite-importe">${formatoMoneda(t.importe)}</div>
-              <div style="font-size:11px;color:var(--text-muted);margin-top:2px">${t.dias} días</div>
-            </div>
-            <span class="badge ${t.est.clase}">${t.est.texto}</span>
-            <button class="btn-icon" onclick="eliminarTramite(${t.id})" title="Eliminar">✕</button>
-          </div>
-        `).join('') : `
-          <div style="text-align:center;padding:20px;color:var(--text-muted);font-size:14px">
-            ${todosTramites.length ? 'Sin trámites en este filtro.' : 'Sin trámites registrados. Agrégalos abajo 👇'}
-          </div>
-        `}
-
-        ${todosTramites.length ? `
-          <div class="total-box">
-            <div>
-              <div class="total-label">Total en trámites</div>
-              <div class="total-value">${formatoMoneda(totalImportes)}</div>
-            </div>
-            ${proximo ? `
-            <div style="text-align:right">
-              <div class="total-label">Próximo vencimiento</div>
-              <div style="font-size:15px;font-weight:700;color:#fff">${proximo.emoji} ${proximo.tipo} · ${proximo.fecha}</div>
-            </div>` : ''}
-          </div>
-        ` : ''}
-      </div>
-    </div>
-  `;
 }
 
-function dato(label, valor) {
-  const vacio = !valor;
-  return `<div class="dato">
-    <div class="dato-label">${label}</div>
-    <div class="dato-value ${vacio ? 'vacio' : ''}">${vacio ? '—' : valor}</div>
-  </div>`;
+function formCarga(id) {
+  const v = veh(); if (!v) return;
+  const c = id ? data.cargas.find(x => x.id === id) : null;
+  abrirForm(c ? 'Editar carga' : 'Nueva carga de combustible', [
+    { id: 'fecha', label: 'Fecha', type: 'date', required: true, value: c ? c.fecha : hoyISO() },
+    { id: 'km', label: 'Kilometraje del tablero', type: 'number', inputmode: 'numeric', value: c ? c.km : '', placeholder: kmDe(v) ? 'Último: ' + fnum(kmDe(v)) : '' },
+    { id: 'litros', label: 'Litros', type: 'number', inputmode: 'decimal', step: '0.01', required: true, value: c ? c.litros : '' },
+    { id: 'total', label: 'Total pagado ($)', type: 'number', inputmode: 'decimal', value: c ? c.total : '' },
+    { id: 'estacion', label: 'Estación', value: c ? c.estacion : '', list: ['YPF', 'Shell', 'Axion', 'Puma', 'Gulf', 'Dapsa'] },
+    { id: 'lleno', label: 'Llené el tanque', type: 'check', value: c ? c.lleno : true }
+  ], vals => {
+    if (num(vals.litros) <= 0) { toast('Los litros tienen que ser mayores a cero', 'error'); return false; }
+    const reg = { fecha: vals.fecha, km: vals.km, litros: vals.litros, total: vals.total, estacion: vals.estacion, lleno: vals.lleno };
+    if (c) Object.assign(c, reg); else data.cargas.push({ id: uid(), vehiculoId: v.id, ...reg });
+    if (tieneNum(vals.km) && num(vals.km) > num(v.kmActual)) v.kmActual = vals.km;
+    if (!guardar()) return false;
+    toast(c ? 'Carga actualizada' : 'Carga registrada');
+  });
 }
 
-function render() { buscarVehiculo(); }
+function formGasto(id) {
+  const v = veh(); if (!v) return;
+  const g = id ? data.gastos.find(x => x.id === id) : null;
+  abrirForm(g ? 'Editar gasto' : 'Nuevo gasto', [
+    { id: 'categoria', label: 'Rubro', type: 'select', options: CATEGORIAS_GASTO, value: g ? g.categoria : 'Lavado' },
+    { id: 'monto', label: 'Monto ($)', type: 'number', inputmode: 'decimal', required: true, value: g ? g.monto : '' },
+    { id: 'fecha', label: 'Fecha', type: 'date', required: true, value: g ? g.fecha : hoyISO() },
+    { id: 'notas', label: 'Detalle', value: g ? g.notas : '' }
+  ], vals => {
+    const reg = { categoria: vals.categoria, monto: vals.monto, fecha: vals.fecha, notas: vals.notas };
+    if (g) Object.assign(g, reg); else data.gastos.push({ id: uid(), vehiculoId: v.id, ...reg });
+    if (!guardar()) return false;
+    toast(g ? 'Gasto actualizado' : 'Gasto registrado');
+  });
+}
+
+function formKm() {
+  const v = veh(); if (!v) return;
+  abrirForm('Actualizar kilometraje', [
+    { id: 'km', label: 'Kilometraje actual', type: 'number', inputmode: 'numeric', required: true, value: kmDe(v) || '', full: true }
+  ], vals => {
+    if (num(vals.km) < kmDe(v) && !confirm('El valor es menor al último kilometraje registrado. ¿Guardar igual?')) return false;
+    v.kmActual = vals.km;
+    if (!guardar()) return false;
+    toast('Kilometraje actualizado');
+  });
+}
+
+function pagarCuota() {
+  const v = veh(); if (!v || !v.fechaVencimientoCuota) return;
+  abrirForm('Registrar pago de la cuota del seguro', [
+    { id: 'monto', label: 'Monto pagado ($)', type: 'number', inputmode: 'decimal', required: true, value: v.seguroMensual || '' },
+    { id: 'fecha', label: 'Fecha de pago', type: 'date', required: true, value: hoyISO() },
+    { id: 'prox', label: 'Próximo vencimiento', type: 'date', required: true, value: sumarMeses(v.fechaVencimientoCuota, 1), full: true }
+  ], vals => {
+    data.gastos.push({ id: uid(), vehiculoId: v.id, categoria: 'Seguro', monto: vals.monto, fecha: vals.fecha, notas: 'Cuota del seguro' + (v.seguro ? ' · ' + v.seguro : '') });
+    v.fechaVencimientoCuota = vals.prox;
+    if (!guardar()) return false;
+    toast('Pago registrado');
+  }, 'Registrar pago');
+}
+
+function eliminar(coleccion, id) {
+  const nombres = { tramites: 'este trámite', services: 'este registro de service', cargas: 'esta carga', gastos: 'este gasto' };
+  if (!confirm(`¿Eliminar ${nombres[coleccion]}?`)) return;
+  data[coleccion] = data[coleccion].filter(x => x.id !== id);
+  guardar(); render(); toast('Eliminado');
+}
+function eliminarVehiculo(id) {
+  const v = data.vehiculos.find(x => x.id === id); if (!v) return;
+  if (!confirm(`¿Eliminar ${v.placa} y todos sus trámites, services, cargas y gastos?\n\nTe conviene descargar una copia de seguridad antes.`)) return;
+  data.vehiculos = data.vehiculos.filter(x => x.id !== id);
+  ['tramites', 'services', 'cargas', 'gastos'].forEach(k => { data[k] = data[k].filter(x => x.vehiculoId !== id); });
+  prefs.vehActual = data.vehiculos[0] ? data.vehiculos[0].id : null; guardarPrefs();
+  guardar(); location.hash = '#/inicio'; render(); toast('Vehículo eliminado');
+}
 
 // ============================================================
-// EXPORTAR / IMPORTAR
+// EXPORTAR / IMPORTAR / CALENDARIO
 // ============================================================
+function descargar(nombre, contenido, tipo) {
+  const blob = new Blob([contenido], { type: tipo });
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = nombre;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+}
 function exportar() {
-  const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
-  const a = document.createElement('a');
-  a.href = URL.createObjectURL(blob);
-  a.download = 'backup-mi-vehiculo-' + new Date().toISOString().slice(0,10) + '.json';
-  a.click();
-  toast('💾 Backup descargado');
+  descargar('backup-mi-vehiculo-' + hoyISO() + '.json', JSON.stringify(data, null, 2), 'application/json');
+  prefs.ultimoBackup = hoyISO(); guardarPrefs(); render(); toast('Copia descargada');
 }
-
-function importar(e) {
-  const file = e.target.files[0];
-  if (!file) return;
+function importar() { $('#importFile').click(); }
+function leerImport(e) {
+  const file = e.target.files[0]; if (!file) return;
   const reader = new FileReader();
   reader.onload = ev => {
     try {
       const nuevo = JSON.parse(ev.target.result);
-      if (!nuevo.vehiculos || !nuevo.tramites) throw new Error('bad');
-      data = nuevo;
-      guardar();
-      refrescarSelect();
-      render();
-      toast('✅ Datos importados');
-    } catch {
-      toast('⚠️ Archivo inválido');
-    }
+      if (!nuevo || !Array.isArray(nuevo.vehiculos) || !Array.isArray(nuevo.tramites)) throw new Error('formato');
+      const n = normalizar(nuevo);
+      if (data.vehiculos.length && !confirm(`La copia tiene ${n.vehiculos.length} vehículo(s). Va a reemplazar los datos actuales de este dispositivo. ¿Continuar?`)) return;
+      const anterior = data; data = n;
+      if (!guardar()) { data = anterior; return; }
+      prefs.vehActual = data.vehiculos[0] ? data.vehiculos[0].id : null; guardarPrefs();
+      render(); toast('Copia restaurada');
+    } catch (err) { toast('Ese archivo no es una copia válida de Mi Vehículo', 'error'); }
   };
   reader.readAsText(file);
   e.target.value = '';
 }
+function icsTexto(s) { return String(s || '').replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\r?\n/g, '\\n'); }
+function icsFecha(iso) { return iso.replace(/-/g, ''); }
+function exportarCalendario(todos) {
+  const vehs = todos ? data.vehiculos : [veh()].filter(Boolean);
+  const ahora = new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d+Z$/, 'Z');
+  const ev = [];
+  vehs.forEach(v => vencimientos(v).filter(x => x.d >= 0).forEach(x => {
+    const fin = toISO(new Date(new Date(x.fecha + 'T00:00:00').getTime() + 86400000));
+    ev.push([
+      'BEGIN:VEVENT',
+      `UID:${v.id}-${x.clave}-${icsFecha(x.fecha)}@mi-vehiculo`,
+      `DTSTAMP:${ahora}`,
+      `DTSTART;VALUE=DATE:${icsFecha(x.fecha)}`,
+      `DTEND;VALUE=DATE:${icsFecha(fin)}`,
+      `SUMMARY:${icsTexto(`Vence ${x.titulo} · ${v.placa}`)}`,
+      `DESCRIPTION:${icsTexto(`${v.marca} ${v.modelo || ''} (${v.placa})${tieneNum(x.monto) ? '\nImporte estimado: ' + money(x.monto) : ''}`)}`,
+      'BEGIN:VALARM', 'ACTION:DISPLAY', `DESCRIPTION:${icsTexto('Vence ' + x.titulo)}`, 'TRIGGER:-P7D', 'END:VALARM',
+      'BEGIN:VALARM', 'ACTION:DISPLAY', `DESCRIPTION:${icsTexto('Mañana vence ' + x.titulo)}`, 'TRIGGER:-PT15H', 'END:VALARM',
+      'END:VEVENT'
+    ].join('\r\n'));
+  }));
+  if (!ev.length) { toast('No hay vencimientos futuros para agregar', 'error'); return; }
+  const cal = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Mi Vehiculo//ES', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH', ...ev, 'END:VCALENDAR'].join('\r\n');
+  descargar('vencimientos-mi-vehiculo.ics', cal, 'text/calendar');
+  toast(`${ev.length} vencimiento${ev.length === 1 ? '' : 's'} listo${ev.length === 1 ? '' : 's'} para tu calendario`);
+}
 
 // ============================================================
-// LISTENERS
+// TEMA, INSTALACIÓN E INICIO
 // ============================================================
-document.getElementById('vehiculoSel').addEventListener('change', refrescarTiposTramite);
+const mqOscuro = window.matchMedia('(prefers-color-scheme: dark)');
+function aplicarTema() {
+  const oscuro = prefs.tema === 'oscuro' || (prefs.tema === 'auto' && mqOscuro.matches);
+  document.documentElement.dataset.theme = oscuro ? 'dark' : 'light';
+  const meta = document.querySelector('meta[name="theme-color"]'); if (meta) meta.content = oscuro ? '#14171c' : '#dc2626';
+}
+mqOscuro.addEventListener && mqOscuro.addEventListener('change', render);
 
-document.getElementById('tipoDoc').addEventListener('change', function() {
-  const tipo = this.value;
-  if (!tipo) return;
+const App = {
+  formVehiculo, formTramite, formService, formCarga, formGasto, formKm, renovar, pagarCuota,
+  eliminar, eliminarVehiculo, cargarFoto, quitarFoto, exportar, importar, exportarCalendario,
+  filtro(k) { filtroTramites = k; render(); },
+  anio(a) { anioGastos = a; render(); },
+  toggleHistorial() { verHistorial = !verHistorial; render(); },
+  tema(t) { prefs.tema = t; guardarPrefs(); render(); },
+  instalar() { if (!eventoInstalar) return; eventoInstalar.prompt(); eventoInstalar.userChoice.finally(() => { eventoInstalar = null; render(); }); }
+};
+window.App = App;
 
-  const previos = data.tramites.filter(t => t.tipo === tipo).sort((a, b) => b.id - a.id);
-
-  if (previos.length) {
-    const ult = previos[0];
-
-    if (ult.importe && !document.getElementById('importe').value) {
-      document.getElementById('importe').value = ult.importe;
-    }
-
-    if (ult.fecha && !document.getElementById('fechaVenc').value) {
-      const d = new Date(ult.fecha + 'T00:00:00');
-      d.setFullYear(d.getFullYear() + 1);
-      document.getElementById('fechaVenc').value = d.toISOString().slice(0, 10);
-    }
-
-    toast('ℹ️ Datos precargados del último registro');
-  }
+$('#brandMark').innerHTML = ic('auto');
+$('#brandMarkMobile').innerHTML = ic('auto');
+$('#btnAjustes').innerHTML = ic('ajustes');
+$('#modalClose').innerHTML = ic('cerrar');
+$('#modalClose').addEventListener('click', cerrarForm);
+$('#modalCancel').addEventListener('click', cerrarForm);
+$('#modalForm').addEventListener('submit', e => {
+  e.preventDefault();
+  if (alGuardar && alGuardar()) { cerrarForm(); render(); }
 });
+$('#importFile').addEventListener('change', leerImport);
+$('#vehSelect').addEventListener('change', e => {
+  if (e.target.value === 'nuevo') { e.target.value = veh() ? veh().id : ''; formVehiculo(); return; }
+  prefs.vehActual = +e.target.value; guardarPrefs(); render();
+});
+window.addEventListener('hashchange', () => { render(); window.scrollTo(0, 0); });
+window.addEventListener('storage', e => { if (e.key === KEY) { data = cargarDatos(); render(); } });
+window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); eventoInstalar = e; if (vistaActual().id === 'ajustes') render(); });
 
-document.getElementById('buscarDominio').addEventListener('input', buscarVehiculo);
-
-refrescarSelect();
+if (!veh() && data.vehiculos.length) prefs.vehActual = data.vehiculos[0].id;
 render();
+
+if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
+  navigator.serviceWorker.register('sw.js').catch(() => {});
+}
+
 </script>
 </body>
 </html>
