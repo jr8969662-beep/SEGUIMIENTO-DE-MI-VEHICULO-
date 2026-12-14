@@ -310,6 +310,7 @@
     height: 40px; padding: 0 12px; border-radius: var(--radius-sm);
     border: 1px solid var(--border-strong); background: var(--surface); width: 100%;
   }
+  .field .upper { text-transform: uppercase; }
   .field textarea { height: 72px; padding: 10px 12px; resize: vertical; }
   .field input:focus, .field select:focus, .field textarea:focus { border-color: var(--accent); outline: 3px solid color-mix(in srgb, var(--accent) 20%, transparent); }
   .check { flex-direction: row; align-items: center; gap: 8px; }
@@ -571,6 +572,7 @@ const $ = (s, r = document) => r.querySelector(s);
 function esc(s) {
   return String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 }
+function may(s) { return String(s ?? '').toLocaleUpperCase('es-AR'); }
 function num(v) { const n = parseFloat(String(v ?? '').replace(',', '.')); return isFinite(n) ? n : 0; }
 function tieneNum(v) { return v !== '' && v != null && isFinite(parseFloat(String(v).replace(',', '.'))); }
 function money(n) { if (!tieneNum(n)) return '—'; return '$ ' + Number(num(n)).toLocaleString('es-AR', { maximumFractionDigits: 0 }); }
@@ -728,10 +730,10 @@ function consumos(v) {
 }
 function movimientos(v) {
   const out = [];
-  deVeh(data.tramites, v).forEach(t => { if (num(t.importe)) out.push({ fecha: t.fechaPago || fechaDeId(t.id), cat: 'Trámites', monto: num(t.importe), detalle: t.tipo }); });
-  deVeh(data.services, v).forEach(s => { if (num(s.costo)) out.push({ fecha: s.fecha, cat: 'Mantenimiento', monto: num(s.costo), detalle: s.tipo }); });
-  deVeh(data.cargas, v).forEach(c => { if (num(c.total)) out.push({ fecha: c.fecha, cat: 'Combustible', monto: num(c.total), detalle: c.estacion || 'Carga' }); });
-  deVeh(data.gastos, v).forEach(g => { if (num(g.monto)) out.push({ fecha: g.fecha, cat: g.categoria || 'Otro', monto: num(g.monto), detalle: g.notas || g.categoria }); });
+  deVeh(data.tramites, v).forEach(t => { if (num(t.importe)) out.push({ fecha: t.fechaPago || fechaDeId(t.id), cat: 'TRÁMITES', monto: num(t.importe), detalle: t.tipo }); });
+  deVeh(data.services, v).forEach(s => { if (num(s.costo)) out.push({ fecha: s.fecha, cat: 'MANTENIMIENTO', monto: num(s.costo), detalle: s.tipo }); });
+  deVeh(data.cargas, v).forEach(c => { if (num(c.total)) out.push({ fecha: c.fecha, cat: 'COMBUSTIBLE', monto: num(c.total), detalle: c.estacion || 'Carga' }); });
+  deVeh(data.gastos, v).forEach(g => { if (num(g.monto)) out.push({ fecha: g.fecha, cat: may(g.categoria || 'Otro'), monto: num(g.monto), detalle: g.notas || g.categoria }); });
   return out.filter(m => m.fecha);
 }
 
@@ -767,7 +769,7 @@ function render() {
 
   const sel = $('#vehSelect');
   sel.style.display = data.vehiculos.length ? '' : 'none';
-  sel.innerHTML = data.vehiculos.map(x => `<option value="${x.id}" ${v && x.id === v.id ? 'selected' : ''}>${esc(x.placa)} · ${esc(x.marca)} ${esc(x.modelo || '')}</option>`).join('') + '<option value="nuevo">+ Agregar otro vehículo</option>';
+  sel.innerHTML = data.vehiculos.map(x => `<option value="${x.id}" ${v && x.id === v.id ? 'selected' : ''}>${esc(may(x.placa))} · ${esc(may(x.marca))} ${esc(may(x.modelo))}</option>`).join('') + '<option value="nuevo">+ Agregar otro vehículo</option>';
 
   const acciones = {
     vehiculo: v ? `<button class="btn btn-primary" onclick="App.formVehiculo(${v.id})">${ic('editar')}<span class="btn-label">Editar</span></button>` : '',
@@ -797,7 +799,7 @@ function vBienvenida() {
     </div>`)}</div>`;
 }
 function placaHTML(placa) {
-  return `<div class="plate"><div class="plate-top">REPÚBLICA ARGENTINA</div><div class="plate-num">${esc(placa)}</div></div>`;
+  return `<div class="plate"><div class="plate-top">REPÚBLICA ARGENTINA</div><div class="plate-num">${esc(may(placa))}</div></div>`;
 }
 function fotoHTML(v) {
   return v.foto ? `<img class="hero-photo" src="${esc(v.foto)}" alt="Foto del vehículo" onerror="this.outerHTML='<div class=&quot;hero-photo&quot;></div>'">`
@@ -812,8 +814,8 @@ function heroHTML(v, conAcciones) {
     ${fotoHTML(v)}
     <div class="hero-info">
       ${placaHTML(v.placa)}
-      <div class="hero-title">${logoHTML(v)}<span>${esc(v.marca)} ${esc(v.modelo || '')}</span></div>
-      <div class="hero-meta">${[v.anio, v.color, v.combustible].filter(Boolean).map(esc).join(' · ') || 'Completá los datos en la ficha'}</div>
+      <div class="hero-title">${logoHTML(v)}<span>${esc(may(v.marca))} ${esc(may(v.modelo))}</span></div>
+      <div class="hero-meta">${[v.anio, v.color, v.combustible].filter(Boolean).map(x => esc(may(x))).join(' · ') || 'Completá los datos en la ficha'}</div>
     </div>
     ${conAcciones || ''}
   </div>`;
@@ -902,25 +904,25 @@ function vVehiculo(v) {
     <div class="card">
       <div class="card-h"><h2>${ic('auto')}Datos del vehículo</h2></div>
       <div class="specs">
-        ${spec('Dominio', esc(v.placa))}${spec('Marca', esc(v.marca))}${spec('Modelo', esc(v.modelo))}${spec('Año', esc(v.anio))}
-        ${spec('Color', esc(v.color))}${spec('Combustible', esc(v.combustible))}${spec('Caja', esc(v.caja))}${spec('Radicación', esc(v.radicacion))}
-        ${spec('N° de chasis', esc(v.chasis))}${spec('N° de motor', esc(v.motor))}${spec('Valuación fiscal', tieneNum(v.valuacion) ? money(v.valuacion) : '')}${spec('Kilometraje', s.km ? fnum(s.km) + ' km' : '')}
+        ${spec('Dominio', esc(may(v.placa)))}${spec('Marca', esc(may(v.marca)))}${spec('Modelo', esc(may(v.modelo)))}${spec('Año', esc(may(v.anio)))}
+        ${spec('Color', esc(may(v.color)))}${spec('Combustible', esc(may(v.combustible)))}${spec('Caja', esc(may(v.caja)))}${spec('Radicación', esc(may(v.radicacion)))}
+        ${spec('N° de chasis', esc(may(v.chasis)))}${spec('N° de motor', esc(may(v.motor)))}${spec('Valuación fiscal', tieneNum(v.valuacion) ? money(v.valuacion) : '')}${spec('Kilometraje', s.km ? fnum(s.km) + ' km' : '')}
       </div>
     </div>
     <div class="grid g-2">
       <div class="card">
         <div class="card-h"><h2>${ic('escudo')}Seguro</h2>${tieneNum(v.seguroMensual) && v.fechaVencimientoCuota ? `<button class="btn btn-sm no-print" onclick="App.pagarCuota()">${ic('pagar')}Registrar pago</button>` : ''}</div>
         <div class="specs">
-          ${spec('Compañía', esc(v.seguro))}${spec('Cuota mensual', tieneNum(v.seguroMensual) ? money(v.seguroMensual) : '')}
+          ${spec('Compañía', esc(may(v.seguro)))}${spec('Cuota mensual', tieneNum(v.seguroMensual) ? money(v.seguroMensual) : '')}
           ${spec('Próximo vencimiento', v.fechaVencimientoCuota ? `${fecha(v.fechaVencimientoCuota)} <span class="badge ${estado(cuotaD).c}">${textoDias(cuotaD)}</span>` : '')}
         </div>
       </div>
       <div class="card">
         <div class="card-h"><h2>${ic('persona')}Titular</h2></div>
-        <div class="specs">${spec('Nombre', esc(v.propietario))}${spec('DNI / CUIT', esc(v.dni))}</div>
+        <div class="specs">${spec('Nombre', esc(may(v.propietario)))}${spec('DNI / CUIT', esc(may(v.dni)))}</div>
       </div>
     </div>
-    ${v.notasVeh ? `<div class="card"><div class="card-h"><h2>${ic('nota')}Notas</h2></div><div class="card-b">${esc(v.notasVeh)}</div></div>` : ''}
+    ${v.notasVeh ? `<div class="card"><div class="card-h"><h2>${ic('nota')}Notas</h2></div><div class="card-b">${esc(may(v.notasVeh))}</div></div>` : ''}
   </div>`;
 }
 
@@ -951,7 +953,7 @@ function vTramites(v) {
           <div class="row-icon ${t.est.c}">${ic('tramite')}</div>
           <div class="row-main">
             <div class="row-title">${esc(t.tipo)}</div>
-            <div class="row-sub">Vence el ${fecha(t.fecha)} · ${textoDias(t.d)}${t.notas ? ' · ' + esc(t.notas) : ''}</div>
+            <div class="row-sub">Vence el ${fecha(t.fecha)} · ${textoDias(t.d)}${t.notas ? ' · ' + esc(may(t.notas)) : ''}</div>
           </div>
           <div class="row-end"><div class="row-amount">${money(t.importe)}</div><span class="badge ${t.est.c}">${t.est.t}</span></div>
           <div class="row-actions no-print">
@@ -967,7 +969,7 @@ function vTramites(v) {
       <div class="card-h"><h2>${ic('renovar')}Historial de renovaciones</h2><button class="btn btn-sm btn-ghost" onclick="App.toggleHistorial()">${verHistorial ? 'Ocultar' : 'Ver ' + hist.length}</button></div>
       ${verHistorial ? `<ul class="list">${hist.map(t => `<li class="row">
         <div class="row-icon">${ic('tramite')}</div>
-        <div class="row-main"><div class="row-title">${esc(t.tipo)}</div><div class="row-sub">Venció el ${fecha(t.fecha)}${t.notas ? ' · ' + esc(t.notas) : ''}</div></div>
+        <div class="row-main"><div class="row-title">${esc(t.tipo)}</div><div class="row-sub">Venció el ${fecha(t.fecha)}${t.notas ? ' · ' + esc(may(t.notas)) : ''}</div></div>
         <div class="row-end"><div class="row-amount">${money(t.importe)}</div></div>
         <div class="row-actions no-print"><button class="btn btn-sm btn-icon btn-ghost" onclick="App.eliminar('tramites', ${t.id})" title="Eliminar">${ic('borrar')}</button></div>
       </li>`).join('')}</ul>` : ''}
@@ -990,7 +992,7 @@ function vService(v) {
       <div class="card-h"><h2>${ic('service')}Historial de mantenimiento</h2></div>
       ${lista.length ? `<ul class="list">${lista.map(x => `<li class="row">
         <div class="row-icon">${ic('service')}</div>
-        <div class="row-main"><div class="row-title">${esc(x.tipo || 'Service')}</div><div class="row-sub">${fecha(x.fecha)}${tieneNum(x.km) ? ' · ' + fnum(num(x.km)) + ' km' : ''}${x.taller ? ' · ' + esc(x.taller) : ''}${x.notas ? ' · ' + esc(x.notas) : ''}</div></div>
+        <div class="row-main"><div class="row-title">${esc(may(x.tipo || 'Service'))}</div><div class="row-sub">${fecha(x.fecha)}${tieneNum(x.km) ? ' · ' + fnum(num(x.km)) + ' km' : ''}${x.taller ? ' · ' + esc(may(x.taller)) : ''}${x.notas ? ' · ' + esc(may(x.notas)) : ''}</div></div>
         <div class="row-end"><div class="row-amount">${money(x.costo)}</div></div>
         <div class="row-actions no-print">
           <button class="btn btn-sm btn-icon btn-ghost" onclick="App.formService(${x.id})" title="Editar">${ic('editar')}</button>
@@ -1025,7 +1027,7 @@ function vCombustible(v) {
         return `<li class="row">
           <div class="row-icon">${ic('combustible')}</div>
           <div class="row-main"><div class="row-title">${tieneNum(c.litros) ? fnum(num(c.litros), 2) + ' L' : 'Carga'}${c.lleno ? ' <span class="badge plain">Tanque lleno</span>' : ''}</div>
-            <div class="row-sub">${fecha(c.fecha)}${tieneNum(c.km) ? ' · ' + fnum(num(c.km)) + ' km' : ''}${c.estacion ? ' · ' + esc(c.estacion) : ''}${num(c.litros) && num(c.total) ? ' · ' + money(num(c.total) / num(c.litros)) + '/L' : ''}</div></div>
+            <div class="row-sub">${fecha(c.fecha)}${tieneNum(c.km) ? ' · ' + fnum(num(c.km)) + ' km' : ''}${c.estacion ? ' · ' + esc(may(c.estacion)) : ''}${num(c.litros) && num(c.total) ? ' · ' + money(num(c.total) / num(c.litros)) + '/L' : ''}</div></div>
           <div class="row-end"><div class="row-amount">${money(c.total)}</div>${k ? `<div class="small muted">${fnum(k.l100, 1)} L/100 km</div>` : ''}</div>
           <div class="row-actions no-print">
             <button class="btn btn-sm btn-icon btn-ghost" onclick="App.formCarga(${c.id})" title="Editar">${ic('editar')}</button>
@@ -1055,7 +1057,7 @@ function vGastos(v) {
     <div class="grid g-3">
       <div class="card kpi"><div class="kpi-label">Total ${anioGastos}</div><div class="kpi-value">${money(total)}</div></div>
       <div class="card kpi"><div class="kpi-label">Promedio mensual</div><div class="kpi-value">${mesesConGasto ? money(total / mesesConGasto) : '—'}</div><div class="kpi-sub">Sobre ${mesesConGasto} mes${mesesConGasto === 1 ? '' : 'es'} con gastos</div></div>
-      <div class="card kpi"><div class="kpi-label">Rubro principal</div><div class="kpi-value" style="font-size:20px">${cats[0] ? esc(cats[0][0]) : '—'}</div><div class="kpi-sub">${cats[0] ? money(cats[0][1]) : ''}</div></div>
+      <div class="card kpi"><div class="kpi-label">Rubro principal</div><div class="kpi-value" style="font-size:20px">${cats[0] ? esc(may(cats[0][0])) : '—'}</div><div class="kpi-sub">${cats[0] ? money(cats[0][1]) : ''}</div></div>
     </div>
     <div class="grid g-2">
       <div class="card">
@@ -1064,7 +1066,7 @@ function vGastos(v) {
       </div>
       <div class="card">
         <div class="card-h"><h2>${ic('gastos')}Por rubro</h2></div>
-        <div class="card-b">${cats.length ? cats.map(([c, m]) => `<div class="hbar"><div class="hbar-name">${esc(c)}</div><div class="hbar-track"><div style="width:${(m / cats[0][1] * 100).toFixed(0)}%"></div></div><div class="hbar-val">${money(m)}</div></div>`).join('')
+        <div class="card-b">${cats.length ? cats.map(([c, m]) => `<div class="hbar"><div class="hbar-name">${esc(may(c))}</div><div class="hbar-track"><div style="width:${(m / cats[0][1] * 100).toFixed(0)}%"></div></div><div class="hbar-val">${money(m)}</div></div>`).join('')
           : '<div class="muted">Sin gastos en este año. Se suman solos los trámites, services y cargas que registres.</div>'}</div>
       </div>
     </div>
@@ -1072,7 +1074,7 @@ function vGastos(v) {
       <div class="card-h"><h2>${ic('pagar')}Otros gastos</h2><span class="small muted">Lavado, cochera, peajes, multas…</span></div>
       ${otros.length ? `<ul class="list">${otros.map(g => `<li class="row">
         <div class="row-icon">${ic('pagar')}</div>
-        <div class="row-main"><div class="row-title">${esc(g.categoria || 'Otro')}</div><div class="row-sub">${fecha(g.fecha)}${g.notas ? ' · ' + esc(g.notas) : ''}</div></div>
+        <div class="row-main"><div class="row-title">${esc(may(g.categoria || 'Otro'))}</div><div class="row-sub">${fecha(g.fecha)}${g.notas ? ' · ' + esc(may(g.notas)) : ''}</div></div>
         <div class="row-end"><div class="row-amount">${money(g.monto)}</div></div>
         <div class="row-actions no-print">
           <button class="btn btn-sm btn-icon btn-ghost" onclick="App.formGasto(${g.id})" title="Editar">${ic('editar')}</button>
@@ -1126,6 +1128,8 @@ function vAjustes() {
 // FORMULARIOS (modal genérico)
 // ============================================================
 let alGuardar = null;
+// Todo lo que se escribe en los formularios va en mayúscula (no números, fechas ni la foto).
+function esMay(c) { return c.upper !== false && (!c.type || c.type === 'text' || c.type === 'textarea' || c.type === 'select'); }
 function campoHTML(c) {
   if (c.sec) return `<div class="form-sec">${esc(c.sec)}</div>`;
   const id = 'f_' + c.id;
@@ -1135,8 +1139,8 @@ function campoHTML(c) {
   const label = `<label for="${id}">${esc(c.label)}${c.required ? ' *' : ''}</label>`;
   const hint = c.hint ? `<div class="hint">${esc(c.hint)}</div>` : '';
   if (c.type === 'check') return `<div class="field check${full}"><input type="checkbox" id="${id}" ${val ? 'checked' : ''}><label for="${id}">${esc(c.label)}</label></div>`;
-  if (c.type === 'select') return `<div class="field${full}">${label}<select id="${id}"${req}>${c.options.map(o => `<option value="${esc(o)}" ${String(o) === String(val) ? 'selected' : ''}>${esc(o || '— Seleccionar —')}</option>`).join('')}</select>${hint}</div>`;
-  if (c.type === 'textarea') return `<div class="field${full}">${label}<textarea id="${id}" placeholder="${esc(c.placeholder || '')}">${esc(val)}</textarea>${hint}</div>`;
+  if (c.type === 'select') return `<div class="field${full}">${label}<select id="${id}"${req}>${c.options.map(o => `<option value="${esc(may(o))}" ${may(o) === may(val) ? 'selected' : ''}>${esc(may(o) || '— SELECCIONAR —')}</option>`).join('')}</select>${hint}</div>`;
+  if (c.type === 'textarea') return `<div class="field${full}">${label}<textarea id="${id}" class="upper" autocapitalize="characters" placeholder="${esc(c.placeholder || '')}">${esc(may(val))}</textarea>${hint}</div>`;
   if (c.type === 'foto') return `<div class="field full">${label}
     <div class="foto-box">
       <img id="fotoPreview" ${val ? `src="${esc(val)}"` : 'hidden'} alt="Vista previa">
@@ -1146,8 +1150,8 @@ function campoHTML(c) {
     <input type="hidden" id="${id}" value="${esc(val)}">
     <div class="hint">La foto se achica automáticamente para no ocupar espacio.</div></div>`;
   const list = c.list ? ` list="${id}_l"` : '';
-  const dl = c.list ? `<datalist id="${id}_l">${c.list.map(o => `<option value="${esc(o)}">`).join('')}</datalist>` : '';
-  return `<div class="field${full}">${label}<input id="${id}" type="${c.type || 'text'}" value="${esc(val)}" placeholder="${esc(c.placeholder || '')}"${c.step ? ` step="${c.step}"` : ''}${c.min !== undefined ? ` min="${c.min}"` : ''}${c.inputmode ? ` inputmode="${c.inputmode}"` : ''}${c.maxlength ? ` maxlength="${c.maxlength}"` : ''}${list}${req} autocomplete="off">${dl}${hint}</div>`;
+  const dl = c.list ? `<datalist id="${id}_l">${c.list.map(o => `<option value="${esc(esMay(c) ? may(o) : o)}">`).join('')}</datalist>` : '';
+  return `<div class="field${full}">${label}<input id="${id}"${esMay(c) ? ' class="upper" autocapitalize="characters"' : ''} type="${c.type || 'text'}" value="${esc(esMay(c) ? may(val) : val)}" placeholder="${esc(c.placeholder || '')}"${c.step ? ` step="${c.step}"` : ''}${c.min !== undefined ? ` min="${c.min}"` : ''}${c.inputmode ? ` inputmode="${c.inputmode}"` : ''}${c.maxlength ? ` maxlength="${c.maxlength}"` : ''}${list}${req} autocomplete="off">${dl}${hint}</div>`;
 }
 function abrirForm(titulo, campos, onSubmit, textoBoton) {
   $('#modalTitle').textContent = titulo;
@@ -1159,6 +1163,7 @@ function abrirForm(titulo, campos, onSubmit, textoBoton) {
       if (!c.id) continue;
       const el = document.getElementById('f_' + c.id);
       vals[c.id] = c.type === 'check' ? el.checked : (el.value || '').trim();
+      if (esMay(c) && c.type !== 'check') vals[c.id] = may(vals[c.id]);
       if (c.required && !vals[c.id]) { el.focus(); toast(`Completá "${c.label}"`, 'error'); return false; }
     }
     return onSubmit(vals) !== false;
@@ -1167,6 +1172,11 @@ function abrirForm(titulo, campos, onSubmit, textoBoton) {
   if (typeof dlg.showModal === 'function') dlg.showModal(); else dlg.setAttribute('open', '');
   const primero = $('#modalBody input:not([type=hidden]):not([type=checkbox]), #modalBody select');
   if (primero && window.matchMedia('(min-width: 900px)').matches) primero.focus();
+  // Campos que se escriben siempre en mayúscula
+  document.querySelectorAll('#modalBody .upper').forEach(el => el.addEventListener('input', () => {
+    const up = may(el.value);
+    if (up !== el.value) { const a = el.selectionStart, b = el.selectionEnd; el.value = up; try { el.setSelectionRange(a, b); } catch (e) {} }
+  }));
   if (campos.some(c => c.id === 'marca')) {
     $('#f_marca').addEventListener('input', actualizarModelos);
     actualizarModelos();
@@ -1176,7 +1186,7 @@ function cerrarForm() { const d = $('#modal'); if (d.open) { if (d.close) d.clos
 function actualizarModelos() {
   const m = ($('#f_marca') || {}).value || '';
   const key = Object.keys(MARCAS).find(k => k.toLowerCase() === m.trim().toLowerCase());
-  const dl = $('#f_modelo_l'); if (dl) dl.innerHTML = (key ? MARCAS[key] : []).map(o => `<option value="${esc(o)}">`).join('');
+  const dl = $('#f_modelo_l'); if (dl) dl.innerHTML = (key ? MARCAS[key] : []).map(o => `<option value="${esc(may(o))}">`).join('');
 }
 
 const CAMPOS_VEH = ['placa', 'marca', 'modelo', 'anio', 'color', 'radicacion', 'combustible', 'caja', 'chasis', 'motor', 'propietario', 'dni', 'valuacion', 'seguro', 'foto', 'notasVeh', 'kmActual', 'kmProximoService', 'fechaProximoService', 'seguroMensual', 'fechaVencimientoCuota'];
@@ -1366,7 +1376,7 @@ function pagarCuota() {
     { id: 'fecha', label: 'Fecha de pago', type: 'date', required: true, value: hoyISO() },
     { id: 'prox', label: 'Próximo vencimiento', type: 'date', required: true, value: sumarMeses(v.fechaVencimientoCuota, 1), full: true }
   ], vals => {
-    data.gastos.push({ id: uid(), vehiculoId: v.id, categoria: 'Seguro', monto: vals.monto, fecha: vals.fecha, notas: 'Cuota del seguro' + (v.seguro ? ' · ' + v.seguro : '') });
+    data.gastos.push({ id: uid(), vehiculoId: v.id, categoria: 'SEGURO', monto: vals.monto, fecha: vals.fecha, notas: may('Cuota del seguro' + (v.seguro ? ' · ' + v.seguro : '')) });
     v.fechaVencimientoCuota = vals.prox;
     if (!guardar()) return false;
     toast('Pago registrado');
@@ -1434,8 +1444,8 @@ function exportarCalendario(todos) {
       `DTSTAMP:${ahora}`,
       `DTSTART;VALUE=DATE:${icsFecha(x.fecha)}`,
       `DTEND;VALUE=DATE:${icsFecha(fin)}`,
-      `SUMMARY:${icsTexto(`Vence ${x.titulo} · ${v.placa}`)}`,
-      `DESCRIPTION:${icsTexto(`${v.marca} ${v.modelo || ''} (${v.placa})${tieneNum(x.monto) ? '\nImporte estimado: ' + money(x.monto) : ''}`)}`,
+      `SUMMARY:${icsTexto(`Vence ${x.titulo} · ${may(v.placa)}`)}`,
+      `DESCRIPTION:${icsTexto(`${may(v.marca)} ${may(v.modelo)} (${may(v.placa)})${tieneNum(x.monto) ? '\nImporte estimado: ' + money(x.monto) : ''}`)}`,
       'BEGIN:VALARM', 'ACTION:DISPLAY', `DESCRIPTION:${icsTexto('Vence ' + x.titulo)}`, 'TRIGGER:-P7D', 'END:VALARM',
       'BEGIN:VALARM', 'ACTION:DISPLAY', `DESCRIPTION:${icsTexto('Mañana vence ' + x.titulo)}`, 'TRIGGER:-PT15H', 'END:VALARM',
       'END:VEVENT'
